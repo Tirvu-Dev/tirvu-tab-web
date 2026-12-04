@@ -7,11 +7,21 @@
 #   /proxy/tcred/  → t-credentials (primária) (Tab/*, regras de ponto, galeria, login admin)
 #   /proxy/tcred2/ → t-credentials (réplica)
 #   /proxy/img/    → tirvumais.com.br         (logos das empresas)
+#
+# Os backends são resolvidos A CADA PEDIDO (proxy_pass com variável + resolver), não na subida:
+# com o host direto no proxy_pass, o nginx resolve o DNS ao iniciar e, se ainda não houver
+# resposta (rede do Swarm subindo, DNS lento), encerra com "host not found in upstream" e o
+# container fica reiniciando. Assim ele sobe sempre; um backend sem DNS dá 502 só naquela rota.
+# O resolver é o do próprio container (NGINX_LOCAL_RESOLVERS, preenchido pela imagem a partir
+# do /etc/resolv.conf — ver NGINX_ENTRYPOINT_LOCAL_RESOLVERS no Dockerfile).
 
 server {
     listen 80;
     server_name _;
     root /usr/share/nginx/html;
+
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=60s ipv6=off;
+    resolver_timeout 5s;
 
     # Foto da batida e do cadastro vão em base64 no corpo.
     client_max_body_size 30m;
@@ -30,30 +40,43 @@ server {
         return 200 "ok\n";
     }
 
-    location /proxy/tab/ {
-        proxy_pass ${UPSTREAM_TAB}/;
+    # `^~`: o prefixo vence as locations de regex abaixo (sem isso, o download do modelo
+    # /proxy/tab/assets/face/arcface/w600k_mbf.onnx cairia na regra local de .onnx e daria 404).
+    # Com variável no proxy_pass, o caminho é montado pelo rewrite (a query vai junto).
+    location ^~ /proxy/tab/ {
+        set $backend "${UPSTREAM_TAB}";
+        rewrite ^/proxy/tab/(.*)$ /$1 break;
+        proxy_pass $backend;
         include /etc/nginx/conf.d/proxy-comum.inc;
     }
-    location /proxy/tarc/ {
-        proxy_pass ${UPSTREAM_TARC}/;
+    location ^~ /proxy/tarc/ {
+        set $backend "${UPSTREAM_TARC}";
+        rewrite ^/proxy/tarc/(.*)$ /$1 break;
+        proxy_pass $backend;
         include /etc/nginx/conf.d/proxy-comum.inc;
     }
-    location /proxy/tcred/ {
-        proxy_pass ${UPSTREAM_TCRED}/;
+    location ^~ /proxy/tcred/ {
+        set $backend "${UPSTREAM_TCRED}";
+        rewrite ^/proxy/tcred/(.*)$ /$1 break;
+        proxy_pass $backend;
         include /etc/nginx/conf.d/proxy-comum.inc;
     }
-    location /proxy/tcred2/ {
-        proxy_pass ${UPSTREAM_TCRED2}/;
+    location ^~ /proxy/tcred2/ {
+        set $backend "${UPSTREAM_TCRED2}";
+        rewrite ^/proxy/tcred2/(.*)$ /$1 break;
+        proxy_pass $backend;
         include /etc/nginx/conf.d/proxy-comum.inc;
     }
-    location /proxy/img/ {
-        proxy_pass ${UPSTREAM_IMAGES}/;
+    location ^~ /proxy/img/ {
+        set $backend "${UPSTREAM_IMAGES}";
+        rewrite ^/proxy/img/(.*)$ /$1 break;
+        proxy_pass $backend;
         include /etc/nginx/conf.d/proxy-comum.inc;
     }
 
     # Arquivos do app: servidos pelo Service Worker (public/sw-arquivos.js) a partir do
     # IndexedDB. Chegando aqui, o worker ainda não controla a página: 404, nunca o index.html.
-    location /__arquivos/ {
+    location ^~ /__arquivos/ {
         return 404;
     }
     location = /sw-arquivos.js {

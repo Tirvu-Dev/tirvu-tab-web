@@ -15,6 +15,21 @@
  */
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { View, type StyleProp, type ViewStyle } from "react-native";
+import { urlBlobDe } from "./arquivos-url";
+
+const URL_ARQUIVO = /(?:https?:\/\/[^/"'\s]+)?\/__arquivos\/[^"'\s)<>]+/g;
+
+/**
+ * O documento do iframe não passa pelos desvios da página (web/shims/arquivos-url.ts): troca as
+ * URLs de arquivo do app no HTML por blob: antes de montar — o <video> do checklist depende disso
+ * quando o Service Worker não está ativo.
+ */
+async function resolverArquivos(html: string): Promise<string> {
+  const urls = [...new Set(html.match(URL_ARQUIVO) ?? [])];
+  if (!urls.length) return html;
+  const pares = await Promise.all(urls.map(async (u) => [u, await urlBlobDe(u).catch(() => u)] as const));
+  return pares.reduce((h, [de, para]) => h.split(de).join(para), html);
+}
 
 type Props = {
   source?: { html?: string; uri?: string; baseUrl?: string };
@@ -107,7 +122,21 @@ const WebView = forwardRef<WebViewRef, Props>(function WebView(props, ref) {
     [executar],
   );
 
-  const srcDoc = source?.html != null ? comPonte(source.html, id) : undefined;
+  const [htmlResolvido, setHtmlResolvido] = useState<string | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    setHtmlResolvido(null);
+    if (source?.html == null) return;
+    resolverArquivos(source.html).then((h) => vivo && setHtmlResolvido(h));
+    return () => {
+      vivo = false;
+    };
+  }, [source?.html]);
+
+  const srcDoc = htmlResolvido != null ? comPonte(htmlResolvido, id) : undefined;
+  if (source?.html != null && htmlResolvido == null) {
+    return <View style={[{ flex: 1 }, containerStyle as any, style as any]} />;
+  }
 
   return (
     <View style={[{ flex: 1, overflow: "hidden" }, containerStyle as any, style as any]}>

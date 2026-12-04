@@ -17,7 +17,7 @@ let carregando: Promise<OrtWeb> | null = null;
 
 function ortWeb(): Promise<OrtWeb> {
   if (!carregando) {
-    carregando = carregarScript("/vendor/ort/ort.min.js").then(() => {
+    carregando = carregarScript("/vendor/ort/ort.wasm.min.js").then(() => {
       const ort = (window as any).ort;
       if (!ort) throw new Error("onnxruntime-web não expôs window.ort");
       ort.env.wasm.wasmPaths = "/vendor/ort/";

@@ -36,6 +36,7 @@ const SUBSTITUTOS = {
   "react-native-webview": shim("webview.tsx"),
   "expo-camera": shim("expo-camera.tsx"),
   "expo-application": shim("expo-application.ts"),
+  "expo-keep-awake": shim("expo-keep-awake.ts"),
 };
 const ARQUIVOS_SUBSTITUTOS = new Set(Object.values(SUBSTITUTOS));
 

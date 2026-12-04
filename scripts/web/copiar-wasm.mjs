@@ -20,7 +20,7 @@ const NM = path.join(RAIZ, "node_modules");
 const VENDOR = path.join(RAIZ, "public", "vendor");
 
 const copias = [
-  ["onnxruntime-web/dist/ort.min.js", "ort/ort.min.js"],
+  ["onnxruntime-web/dist/ort.wasm.min.js", "ort/ort.wasm.min.js"],
   ["onnxruntime-web/dist/ort-wasm-simd-threaded.mjs", "ort/ort-wasm-simd-threaded.mjs"],
   ["onnxruntime-web/dist/ort-wasm-simd-threaded.wasm", "ort/ort-wasm-simd-threaded.wasm"],
 

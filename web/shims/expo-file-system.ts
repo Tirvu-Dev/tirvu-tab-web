@@ -16,6 +16,7 @@
  * uma URL http. Tudo isso é lido por fetch (copyAsync/moveAsync/readAsStringAsync/getInfoAsync),
  * inclusive quando o app prefixa `file://` (Sync.normalizeFileUri faz isso com o `data:`).
  */
+import { __esquecerUrl, instalarDesvios } from "./arquivos-url";
 import { base } from "./idb";
 
 const arquivos = base("tirvutab-arquivos");
@@ -114,6 +115,19 @@ async function bytesExternos(url: string, headers?: Record<string, string>): Pro
 const erroNaoExiste = (uri: string) =>
   Object.assign(new Error(`File '${uri}' could not be read (ENOENT).`), { code: "ERR_FILE_NOT_FOUND" });
 
+/** Gravou/apagou: o blob: antigo dessa URL não vale mais (web/shims/arquivos-url.ts). */
+const mudou = (chave: string) => __esquecerUrl(urlDe(chave));
+
+// fetch / <img> / <audio> / <video> com URL de arquivo do app, mesmo sem o Service Worker.
+instalarDesvios(async (url) => {
+  const a = alvo(url);
+  if (a.tipo !== "local") return null;
+  const chave = semBarra(a.chave);
+  const reg = await arquivos.get<Registro>(chave).catch(() => undefined);
+  if (!reg || reg.dir) return null;
+  return { bytes: comoBytes(reg.d), tipo: reg.t ?? tipoDe(chave) };
+});
+
 // ── API ───────────────────────────────────────────────────────────────────────────────────
 
 export async function getInfoAsync(uri: string, _opcoes?: { md5?: boolean; size?: boolean }) {
@@ -188,6 +202,7 @@ export async function writeAsStringAsync(
     }
   }
   await arquivos.set(chave, { d, m: Date.now(), t: tipoDe(chave) } satisfies Registro);
+  mudou(chave);
 }
 
 export async function deleteAsync(uri: string, opcoes?: { idempotent?: boolean }): Promise<void> {
@@ -211,6 +226,7 @@ export async function deleteAsync(uri: string, opcoes?: { idempotent?: boolean }
     });
   }
   await arquivos.del(apagar);
+  apagar.forEach(mudou);
 }
 
 export async function makeDirectoryAsync(uri: string, _opcoes?: { intermediates?: boolean }): Promise<void> {
@@ -255,13 +271,16 @@ export async function copyAsync({ from, to }: { from: string; to: string }): Pro
   const reg = await lerParaCopiar(from);
   const chave = semBarra(destino.chave);
   await arquivos.set(chave, { d: reg.d, m: Date.now(), t: tipoDe(chave) ?? reg.t });
+  mudou(chave);
 }
 
 export async function moveAsync({ from, to }: { from: string; to: string }): Promise<void> {
   await copyAsync({ from, to });
   const origemAlvo = alvo(from);
-  if (origemAlvo.tipo === "local") await arquivos.del(semBarra(origemAlvo.chave));
-  else if (origemAlvo.url.startsWith("blob:")) {
+  if (origemAlvo.tipo === "local") {
+    await arquivos.del(semBarra(origemAlvo.chave));
+    mudou(semBarra(origemAlvo.chave));
+  } else if (origemAlvo.url.startsWith("blob:")) {
     try {
       URL.revokeObjectURL(origemAlvo.url);
     } catch {}
@@ -279,6 +298,7 @@ export async function downloadAsync(
   const chave = semBarra(destino.chave);
   if (r.status >= 200 && r.status < 300) {
     await arquivos.set(chave, { d: r.bytes, m: Date.now(), t: tipoDe(chave) ?? r.tipo } satisfies Registro);
+    mudou(chave);
   }
   return { uri: fileUri, status: r.status, headers: r.headers, mimeType: r.tipo ?? null, md5: undefined };
 }

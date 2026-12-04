@@ -18,6 +18,9 @@ COPY . .
 RUN npx expo export --platform web --output-dir dist
 
 FROM nginx:1.27-alpine
+# A imagem lê o DNS do container (/etc/resolv.conf) para NGINX_LOCAL_RESOLVERS: é o `resolver`
+# do nginx, que resolve os backends a cada pedido (ver nginx/default.conf.template).
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 # Backends de produção (os mesmos de utils/Environment.tsx do app). Sem barra no fim.
 ENV UPSTREAM_TAB=https://tab.tirvumais.com.br \
     UPSTREAM_TARC=https://tirvu-container-t-arc.xud9uj.easypanel.host \

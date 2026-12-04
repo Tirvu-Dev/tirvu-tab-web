@@ -1,6 +1,6 @@
 {
   "name": "tirvu-tab-web",
-  "main": "expo-router/entry",
+  "main": "web/entrada.ts",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -69,6 +69,7 @@
   "devDependencies": {
     "@types/crypto-js": "^4.2.2",
     "@types/react": "~19.1.0",
+    "@types/react-dom": "~19.1.0",
     "babel-plugin-transform-remove-console": "^6.9.4",
     "babel-preset-expo": "~54.0.12",
     "eslint": "^9.25.0",

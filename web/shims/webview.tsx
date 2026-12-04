@@ -41,7 +41,6 @@ type Props = {
   onRenderProcessGone?: (e: unknown) => void;
   style?: StyleProp<ViewStyle>;
   containerStyle?: StyleProp<ViewStyle>;
-  [outra: string]: unknown;
 };
 
 export type WebViewRef = {

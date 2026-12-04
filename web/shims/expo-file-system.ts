@@ -321,12 +321,12 @@ async function enviar(url: string, fileUri: string, opcoes: OpcoesUpload | undef
     const form = new FormData();
     for (const [k, v] of Object.entries(opcoes.parameters ?? {})) form.append(k, v);
     const nome = fileUri.split("/").pop() || "arquivo";
-    form.append(opcoes.fieldName ?? "file", new Blob([bytes], { type: opcoes.mimeType ?? reg.t }), nome);
+    form.append(opcoes.fieldName ?? "file", new Blob([bytes as BlobPart], { type: opcoes.mimeType ?? reg.t }), nome);
     corpo = form;
     delete headers["Content-Type"];
     delete headers["content-type"];
   } else {
-    corpo = new Blob([bytes], { type: headers["Content-Type"] ?? headers["content-type"] ?? reg.t });
+    corpo = new Blob([bytes as BlobPart], { type: headers["Content-Type"] ?? headers["content-type"] ?? reg.t });
   }
   const r = await fetch(url, { method: opcoes?.httpMethod ?? "POST", headers, body: corpo, signal: sinal });
   const h: Record<string, string> = {};

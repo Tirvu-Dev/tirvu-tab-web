@@ -39,12 +39,37 @@ function faceApi(): Promise<any> {
         faceapi.nets.tinyFaceDetector.loadFromUri("/vendor/face-api/model"),
         faceapi.nets.faceLandmark68Net.loadFromUri("/vendor/face-api/model"),
       ]);
+      await aquecerShaders(faceapi);
       return faceapi;
     })();
     carregando.catch(() => (carregando = null));
   }
   return carregando;
 }
+
+/**
+ * No WebGL, cada tamanho de entrada compila os shaders na primeira detecção (medido: ~4 s no
+ * 416, ~1,6 s no 608). Roda uma vez cada tamanho usado num quadro vazio, e os 68 pontos, antes
+ * da primeira pessoa chegar ao coletor.
+ */
+async function aquecerShaders(faceapi: any): Promise<void> {
+  try {
+    const c = document.createElement("canvas");
+    c.width = 96;
+    c.height = 96;
+    c.getContext("2d")?.fillRect(0, 0, 96, 96);
+    for (const o of [...OPCOES_CICLO, ...OPCOES_FOTO]) {
+      await faceapi.detectAllFaces(c, new faceapi.TinyFaceDetectorOptions(o));
+    }
+    await faceapi.detectFaceLandmarks(c);
+  } catch {
+    /* aquecimento é só desempenho */
+  }
+}
+
+// O módulo é importado quando o motor facial sobe (FaceEngine.aquecer, na Home): já começa a
+// baixar os pesos e compilar, em segundo plano.
+if (typeof window !== "undefined") setTimeout(() => void faceApi().catch(() => {}), 0);
 
 /** Pré-carrega o detector (a primeira detecção não paga o download dos pesos). */
 export function __aquecer(): Promise<void> {

@@ -10,7 +10,7 @@
  *  `outputs[i].name` e `run([Float32Array])` → `TypedArray[]` na ordem das saídas.
  */
 import { Asset } from "expo-asset";
-import { carregarScript, urlCarregavel } from "./carregar";
+import { carregarFaceApi, carregarScript, urlCarregavel } from "./carregar";
 import { __lerBytes } from "./expo-file-system";
 
 type Tf = any;
@@ -19,15 +19,15 @@ let carregando: Promise<{ tf: Tf; tflite: any }> | null = null;
 function runtime() {
   if (!carregando) {
     carregando = (async () => {
-      // Ordem importa: o tfjs-tflite espera o `tf` global.
-      await carregarScript("/vendor/tfjs/tf-core.min.js");
-      await carregarScript("/vendor/tfjs/tf-backend-cpu.min.js");
+      // O tfjs-tflite espera um `tf` global: o do face-api (um tfjs só na página — ver
+      // carregarFaceApi). A inferência roda no WASM do próprio TFLite (XNNPACK).
+      const faceapi = await carregarFaceApi();
+      (window as any).tf = faceapi.tf;
       await carregarScript("/vendor/tfjs/tf-tflite.min.js");
       const tf = (window as any).tf;
       const tflite = (window as any).tflite;
       if (!tf || !tflite) throw new Error("tfjs-tflite não carregou");
-      await tf.setBackend("cpu");
-      tflite.setWasmPath("/vendor/tfjs/wasm/");
+      tflite.setWasmPath("/vendor/tfjs/");
       return { tf, tflite };
     })();
     carregando.catch(() => (carregando = null));
@@ -53,7 +53,19 @@ type Tensor = { name: string; dataType: string; shape: number[] };
 const tipoDe = (dtype: string): string =>
   dtype === "float32" ? "float32" : dtype === "int32" ? "int32" : dtype === "bool" ? "bool" : dtype || "float32";
 
-export async function loadTensorflowModel(origem: unknown, _delegate?: string) {
+/**
+ * O app abre os três modelos ao mesmo tempo (FaceEngine.aquecer). O tfjs-tflite inicializa o
+ * WASM na primeira carga; em fila, ninguém pega o runtime no meio da subida.
+ */
+let fila: Promise<unknown> = Promise.resolve();
+
+export function loadTensorflowModel(origem: unknown, delegate?: string) {
+  const vez = fila.then(() => carregarModelo(origem, delegate));
+  fila = vez.catch(() => {});
+  return vez;
+}
+
+async function carregarModelo(origem: unknown, _delegate?: string) {
   const { tf, tflite } = await runtime();
   const modelo = await tflite.loadTFLiteModel(await fonte(origem), { numThreads: 1 });
 

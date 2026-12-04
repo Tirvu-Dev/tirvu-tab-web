@@ -55,6 +55,9 @@ function alvo(uri: string): Alvo {
   if (u.startsWith(RAIZ)) return { tipo: "local", chave: decodeURIComponent(u.slice(RAIZ.length)) };
   if (u.startsWith(PREFIXO_URL)) return { tipo: "local", chave: decodeURIComponent(u.slice(PREFIXO_URL.length)) };
   if (/^(data|blob|https?):/.test(u)) return { tipo: "externo", url: u };
+  // Caminho absoluto desta origem (o expo-asset web devolve o modelo embarcado como
+  // "/assets/assets/models/w600k_mbf.<hash>.onnx"): é uma URL, lida por fetch.
+  if (u.startsWith("/")) return { tipo: "externo", url: origem + u };
   // Caminho solto (ex.: nome de arquivo sem pasta): trata como relativo aos documentos.
   return { tipo: "local", chave: `documentos/${u.replace(/^\/+/, "")}` };
 }

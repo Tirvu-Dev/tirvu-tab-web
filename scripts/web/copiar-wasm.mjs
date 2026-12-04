@@ -9,7 +9,7 @@
  *
  *   public/vendor/ort/       onnxruntime-web (ArcFace w600k_mbf, o motor de identidade)
  *   public/vendor/face-api/  @vladmandic/face-api + pesos (detector + 68 pontos)
- *   public/vendor/tfjs/      tfjs-core + backend-cpu + tfjs-tflite e o WASM do TFLite
+ *   public/vendor/tfjs/      tfjs-tflite e o WASM do TFLite (usa o tfjs do face-api)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -30,8 +30,6 @@ const copias = [
   ["@vladmandic/face-api/model/face_landmark_68_model-weights_manifest.json", "face-api/model/face_landmark_68_model-weights_manifest.json"],
   ["@vladmandic/face-api/model/face_landmark_68_model.bin", "face-api/model/face_landmark_68_model.bin"],
 
-  ["@tensorflow/tfjs-core/dist/tf-core.min.js", "tfjs/tf-core.min.js"],
-  ["@tensorflow/tfjs-backend-cpu/dist/tf-backend-cpu.min.js", "tfjs/tf-backend-cpu.min.js"],
   ["@tensorflow/tfjs-tflite/dist/tf-tflite.min.js", "tfjs/tf-tflite.min.js"],
 ];
 
@@ -49,10 +47,11 @@ for (const [de, para] of copias) {
   copiados++;
 }
 
-// WASM do TFLite: a pasta inteira (o tfjs-tflite escolhe simd/threaded em tempo de execução).
+// WASM do TFLite: na MESMA pasta do tf-tflite.min.js — ao ser avaliado, o script já busca o
+// próprio WASM ao lado dele, antes de qualquer setWasmPath (e escolhe simd/threaded sozinho).
 const wasmTflite = path.join(NM, "@tensorflow/tfjs-tflite/wasm");
 if (fs.existsSync(wasmTflite)) {
-  const destino = path.join(VENDOR, "tfjs", "wasm");
+  const destino = path.join(VENDOR, "tfjs");
   fs.mkdirSync(destino, { recursive: true });
   for (const f of fs.readdirSync(wasmTflite)) {
     fs.copyFileSync(path.join(wasmTflite, f), path.join(destino, f));

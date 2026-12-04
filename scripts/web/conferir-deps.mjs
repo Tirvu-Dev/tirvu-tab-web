@@ -17,7 +17,7 @@ const iDe = args.indexOf("--de");
 const ORIGEM = path.resolve(iDe >= 0 ? args[iDe + 1] : path.join(RAIZ, "..", "tirvu-app-tab", "tirvutab"));
 
 /** Só existem aqui (navegador), ou só lá (nativo): não são diferença a corrigir. */
-const SO_WEB = new Set(["@vladmandic/face-api", "onnxruntime-web", "jsqr", "@expo/metro-runtime"]);
+const SO_WEB = new Set(["@vladmandic/face-api", "onnxruntime-web", "jsqr", "@expo/metro-runtime", "@tensorflow/tfjs-tflite", "@tensorflow/tfjs-core"]);
 const SO_NATIVO = new Set(["patch-package", "expo-build-properties"]);
 
 const ler = (p) => JSON.parse(fs.readFileSync(p, "utf8"));

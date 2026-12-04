@@ -13,7 +13,7 @@
  * `noseBasePosition`, `left/rightMouthPosition`, probabilidades de olho aberto e sorriso.
  * Esquerda/direita = lado da IMAGEM (como o app espera). Coordenadas em pixels da imagem.
  */
-import { carregarImagem, carregarScript } from "./carregar";
+import { carregarFaceApi, carregarImagem } from "./carregar";
 
 export const FaceDetectorMode = { fast: 1, accurate: 2 } as const;
 export const FaceDetectorLandmarks = { none: 1, all: 2 } as const;
@@ -26,15 +26,7 @@ let carregando: Promise<any> | null = null;
 function faceApi(): Promise<any> {
   if (!carregando) {
     carregando = (async () => {
-      await carregarScript("/vendor/face-api/face-api.js");
-      const faceapi = (window as any).faceapi;
-      if (!faceapi) throw new Error("face-api não carregou");
-      try {
-        await faceapi.tf.setBackend("webgl");
-      } catch {
-        await faceapi.tf.setBackend("cpu");
-      }
-      await faceapi.tf.ready();
+      const faceapi = await carregarFaceApi();
       await Promise.all([
         faceapi.nets.tinyFaceDetector.loadFromUri("/vendor/face-api/model"),
         faceapi.nets.faceLandmark68Net.loadFromUri("/vendor/face-api/model"),

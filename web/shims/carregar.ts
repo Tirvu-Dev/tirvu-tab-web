@@ -25,6 +25,33 @@ export function carregarScript(src: string): Promise<void> {
 }
 
 /**
+ * O face-api com o TensorFlow.js que ele traz (4.22, WebGL). É o ÚNICO tfjs da página: o
+ * tfjs-tflite usa este mesmo `tf` (ver web/shims/fast-tflite.ts). Dois tfjs dividiriam o motor
+ * global (o tfjs guarda motor e kernels no escopo global) e um `setBackend` de um tiraria o
+ * detector do WebGL.
+ */
+let faceApiBase: Promise<any> | null = null;
+
+export function carregarFaceApi(): Promise<any> {
+  if (!faceApiBase) {
+    faceApiBase = (async () => {
+      await carregarScript("/vendor/face-api/face-api.js");
+      const faceapi = (window as any).faceapi;
+      if (!faceapi) throw new Error("face-api não carregou");
+      try {
+        await faceapi.tf.setBackend("webgl");
+      } catch {
+        await faceapi.tf.setBackend("cpu");
+      }
+      await faceapi.tf.ready();
+      return faceapi;
+    })();
+    faceApiBase.catch(() => (faceApiBase = null));
+  }
+  return faceApiBase;
+}
+
+/**
  * Imagem decodificada por URL. O detector facial e o recorte do rosto leem a MESMA foto um
  * logo depois do outro (e o ciclo seguinte já começa a próxima): guardar as últimas evita
  * decodificar o mesmo JPEG três vezes por ciclo.

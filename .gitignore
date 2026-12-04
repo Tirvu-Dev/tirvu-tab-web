@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.expo/
+web-build/
+*.log
+.env*
+.DS_Store
+# Copiados de node_modules no postinstall (scripts/web/copiar-wasm.mjs).
+public/vendor/
+expo-env.d.ts

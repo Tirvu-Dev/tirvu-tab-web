@@ -1,0 +1,729 @@
+﻿chave;pt;en;es;onde_aparece
+(local);;(local);(local);screens/Home.tsx
+(pendente de envio);;(pending upload);(pendiente de envío);components/reconhecimento/SemReconhecimento.tsx
+A captura não parece ser de uma pessoa presente. Olhe direto para a câmera, sem foto ou tela na frente do coletor.;;The capture doesn't seem to be of a person who is present. Look straight at the camera, with no photo or screen in front of the device.;La captura no parece ser de una persona presente. Mire directo a la cámara, sin foto ni pantalla delante del dispositivo.;screens/Reconhecimento.tsx
+A central de monitoramento recebeu o seu pedido de ajuda.;;The monitoring center received your request for help.;La central de monitoreo recibió su pedido de ayuda.;components/terminal/AlertaPanico.tsx
+A central já recebeu.;;The center has already received it.;La central ya lo recibió.;components/terminal/LivroOcorrencia.tsx
+A câmera foi encerrada pelo sistema. Tente de novo.;;The camera was closed by the system. Try again.;El sistema cerró la cámara. Intente de nuevo.;components/terminal/CameraCarimbo.tsx
+A câmera não respondeu. Olhe para a câmera: vamos tentar de novo.;;The camera did not respond. Look at the camera: we'll try again.;La cámara no respondió. Mire a la cámara: vamos a intentar de nuevo.;components/reconhecimento/PontoPorCpf.tsx
+A foto está cadastrada mas o rosto não é legível. Essas pessoas NÃO conseguem bater o ponto. Exclua a foto e cadastre de novo.;;The photo is registered but the face is not readable. These people CANNOT clock in. Delete the photo and register again.;La foto está registrada pero el rostro no es legible. Estas personas NO pueden marcar. Elimine la foto y regístrela de nuevo.;components/biometria/BiometriaOffcanvas.tsx
+A foto ficou muito parecida com a biometria de {nome}. Confira se o nome selecionado está certo. Cadastrar trocado faz o ponto sair no nome errado.;;The photo looks very similar to {nome}'s biometrics. Check that the selected name is correct. A swapped registration makes punches go under the wrong name.;La foto es muy parecida a la biometría de {nome}. Verifique que el nombre seleccionado sea el correcto. Un registro cambiado hace que la marcación salga a nombre de otra persona.;components/biometria/CapturaBiometria.tsx
+A foto ficou parecida demais com a biometria de outra pessoa deste coletor, e nada foi gravado. Se o cadastro estiver errado, procure o fiscal.;;The photo looked too similar to another person's biometrics on this device, and nothing was saved. If the registration is wrong, contact the supervisor.;La foto quedó demasiado parecida a la biometría de otra persona de este dispositivo, y no se guardó nada. Si el registro está mal, busque al supervisor.;components/biometria/CapturaBiometria.tsx
+A lista foi cortada no limite do servidor. Use a busca para achar quem não aparece aqui.;;The list was cut at the server limit. Use the search to find who doesn't appear here.;La lista se cortó en el límite del servidor. Use la búsqueda para encontrar a quien no aparece aquí.;components/biometria/CapturaBiometria.tsx
+A partir de agora você já pode tocar em {0} na tela inicial.;;From now on you can tap {0} on the home screen.;A partir de ahora ya puede tocar {0} en la pantalla de inicio.;components/autocadastro/AutoCadastro.tsx
+"A rota {0} ainda não existe na API. O contrato está especificado em docs/backend/login-admin.md, pronto para implementar. Até lá o cadastro fica indisponível; o resto do coletor funciona normal.";;"The route {0} doesn't exist in the API yet. The contract is specified in docs/backend/login-admin.md, ready to implement. Until then registration is unavailable; the rest of the device works normally.";"La ruta {0} aún no existe en la API. El contrato está especificado en docs/backend/login-admin.md, listo para implementar. Hasta entonces el registro no está disponible; el resto del dispositivo funciona normal.";components/biometria/BiometriaOffcanvas.tsx
+A sessão expira sozinha após alguns minutos sem uso e não fica salva no aparelho.;;The session expires by itself after a few minutes without use and is not saved on the device.;La sesión expira sola tras algunos minutos sin uso y no queda guardada en el dispositivo.;components/biometria/BiometriaOffcanvas.tsx
+A {0} é como o coletor reconhece quem está batendo o ponto. A {1} carimba o registro com a posição do posto.;;The {0} is how the device recognizes who is punching. The {1} stamps the record with the site's position.;La {0} es cómo el dispositivo reconoce quién está marcando. La {1} sella el registro con la posición del puesto.;screens/Permissions.tsx
+Abra os olhos e olhe para a câmera;;Open your eyes and look at the camera;Abra los ojos y mire a la cámara;components/biometria/CapturaBiometria.tsx
+Abre ao ligar e no botão início.;;Opens on startup and with the home button.;Se abre al encender y con el botón de inicio.;components/biometria/PainelQuiosque.tsx
+Abre ao ligar, no botão início e volta sozinho se fechar.;;Opens on startup, with the home button and comes back by itself if closed.;Se abre al encender, con el botón de inicio y vuelve solo si se cierra.;components/biometria/PainelQuiosque.tsx
+Abrindo a câmera...;;Opening the camera...;Abriendo la cámara...;components/terminal/CameraCarimbo.tsx
+Acesso restrito;;Restricted access;Acceso restringido;"components/biometria/BiometriaOffcanvas.tsx; screens/Home.tsx"
+Afaste um pouco o rosto;;Move your face back a little;Aleje un poco el rostro;screens/Reconhecimento.tsx
+Afaste-se um pouco: o rosto está passando do círculo;;Move back a little: your face is going past the circle;Aléjese un poco: el rostro está pasando del círculo;components/biometria/CapturaBiometria.tsx
+Agora;;Now;Ahora;components/terminal/ChecklistTerminal.tsx
+Agora informe o Tirvu TAB deste dispositivo.;;Now enter this device's Tirvu TAB.;Ahora informe el Tirvu TAB de este dispositivo.;screens/Onboarding.tsx
+Agora não;;Not now;Ahora no;components/AtualizarAppModal.tsx
+Aguardando envio;;Waiting to send;Esperando envío;components/reconhecimento/PerguntaSentido.tsx
+Aguardando servidor;;Waiting for the server;Esperando al servidor;components/biometria/RelatorioRegistros.tsx
+Aguarde no mínimo 10 minutos para efetuar um novo registro.;;Wait at least 10 minutes to make a new record.;Espere al menos 10 minutos para hacer un nuevo registro.;services/PontoRegras.ts
+Aguarde um instante.;;Wait a moment.;Espere un momento.;components/terminal/AlertaPanico.tsx
+Aguarde {espera}s;;Wait {espera}s;Espere {espera}s;components/biometria/BiometriaOffcanvas.tsx
+Alerta enviado à central;;Alert sent to the center;Alerta enviada a la central;components/terminal/AlertaPanico.tsx
+Alerta guardado no coletor;;Alert stored on the device;Alerta guardada en el dispositivo;components/terminal/AlertaPanico.tsx
+Algo deu errado;;Something went wrong;Algo salió mal;components/ErrorBoundary.tsx
+Ao registrar fora da ordem, um ou mais pontos ficam pendentes. Lembre-se de justificar o ponto pulado em Histórico e Justificativas, no app Tirvu+.;;When recording out of order, one or more punches remain pending. Remember to justify the skipped punch in History and Justifications, in the Tirvu+ app.;Al registrar fuera de orden, una o más marcaciones quedan pendientes. Recuerde justificar la marcación omitida en Historial y Justificaciones, en la app Tirvu+.;components/reconhecimento/PerguntaSentido.tsx
+Apoie o aparelho ou segure firme: as capturas saíram borradas demais para virar biometria.;;Lean the device on something or hold it steady: the captures were too blurry to become biometrics.;Apoye el dispositivo o sosténgalo firme: las capturas salieron demasiado borrosas para convertirse en biometría.;components/biometria/CapturaBiometria.tsx
+Aponte para o QR do dispositivo no TirvuAdm;;Point at the device's QR in TirvuAdm;Apunte al QR del dispositivo en TirvuAdm;components/onboarding/LeitorQrVinculo.tsx
+Aproxime-se até o rosto preencher boa parte do círculo.;;Come closer until your face fills a good part of the circle.;Acérquese hasta que el rostro llene buena parte del círculo.;components/biometria/CapturaBiometria.tsx
+Aproxime-se até o rosto preencher o círculo;;Come closer until your face fills the circle;Acérquese hasta que el rostro llene el círculo;components/biometria/CapturaBiometria.tsx
+Aproxime-se da câmera;;Come closer to the camera;Acérquese a la cámara;components/biometria/CapturaBiometria.tsx
+Aqui você cadastra e remove as biometrias do posto. Uma biometria errada faz o ponto sair no nome de outra pessoa, por isso o acesso é restrito.;;Here you register and remove the site's biometrics. A wrong biometric makes punches go under another person's name, so access is restricted.;Aquí usted registra y elimina las biometrías del puesto. Una biometría equivocada hace que la marcación salga a nombre de otra persona, por eso el acceso es restringido.;components/biometria/BiometriaOffcanvas.tsx
+Arquivo da foto/vídeo não está mais no coletor.;;The photo/video file is no longer on the device.;El archivo de la foto/video ya no está en el dispositivo.;services/MidiaChecklist.ts
+Arquivo recusado pelo servidor.;;File rejected by the server.;Archivo rechazado por el servidor.;services/MidiaChecklist.ts
+Assinar;;Sign;Firmar;components/terminal/ChecklistTerminal.tsx
+Assine com o dedo no quadro;;Sign with your finger in the box;Firme con el dedo en el recuadro;components/terminal/AssinaturaTerminal.tsx
+Assine no quadro antes de confirmar.;;Sign in the box before confirming.;Firme en el recuadro antes de confirmar.;components/terminal/AssinaturaTerminal.tsx
+Ativar modo quiosque;;Enable kiosk mode;Activar modo quiosco;components/biometria/PainelQuiosque.tsx
+Atividade das {0} às {1};;Active from {0} to {1};Actividad de {0} a {1};components/home/TelaDescansoAtividade.tsx
+Ativo, com bloqueio total;;Active, with full lock;Activo, con bloqueo total;components/biometria/PainelQuiosque.tsx
+Atualizando...;;Updating...;Actualizando...;components/home/PostosPermitidos.tsx
+Atualizar lista;;Update list;Actualizar lista;components/home/PostosPermitidos.tsx
+Atualizar minha biometria;;Update my biometrics;Actualizar mi biometría;components/autocadastro/AutoCadastro.tsx
+Atualizar minha foto;;Update my photo;Actualizar mi foto;components/autocadastro/AutoCadastro.tsx
+Atualizar na Play Store;;Update on Play Store;Actualizar en Play Store;components/AtualizarAppModal.tsx
+Atualização obrigatória;;Mandatory update;Actualización obligatoria;components/AtualizarAppModal.tsx
+Atualize o Tirvu Tab para assinar no coletor.;;Update Tirvu Tab to sign on the device.;Actualice Tirvu Tab para firmar en el dispositivo.;components/terminal/AssinaturaTerminal.tsx
+Atualize o Tirvu Tab para usar a câmera do checklist.;;Update Tirvu Tab to use the checklist camera.;Actualice Tirvu Tab para usar la cámara del checklist.;components/terminal/CameraCarimbo.tsx
+Atualize pela App Store para receber as correções e melhorias mais recentes.;;Update through the App Store to get the latest fixes and improvements.;Actualice por la App Store para recibir las correcciones y mejoras más recientes.;components/AtualizarAppModal.tsx
+Atualize pela Play Store para receber as correções e melhorias mais recentes.;;Update through the Play Store to get the latest fixes and improvements.;Actualice por la Play Store para recibir las correcciones y mejoras más recientes.;components/AtualizarAppModal.tsx
+Avançar;;Next;Siguiente;"components/intro/IntroCarousel.tsx; screens/Onboarding.tsx"
+Avise a central por outro meio.;;Notify the center by other means.;Avise a la central por otro medio.;components/terminal/AlertaPanico.tsx
+Aviso;;Notice;Aviso;utils/Utils.tsx
+Ações fora do registro de ponto;;Actions outside punch recording;Acciones fuera del registro de marcación;components/home/MenuHome.tsx
+BUILD DE TESTE · NÃO REGISTRA PONTO;;TEST BUILD · DOES NOT RECORD PUNCHES;BUILD DE PRUEBA · NO REGISTRA MARCACIONES;screens/Reconhecimento.tsx
+BUILD DE TESTE · identifica, mas NÃO registra ponto;;TEST BUILD · identifies, but does NOT record punches;BUILD DE PRUEBA · identifica, pero NO registra marcaciones;screens/Home.tsx
+Bater ponto com CPF;;Punch with CPF;Marcar con CPF;screens/Reconhecimento.tsx
+Batida repetida dentro do intervalo mínimo de 10 minutos.;;Repeated punch within the minimum interval of 10 minutes.;Marcación repetida dentro del intervalo mínimo de 10 minutos.;services/PontoRegras.ts
+Biometria atualizada;;Biometrics updated;Biometría actualizada;components/autocadastro/AutoCadastro.tsx
+Biometria atualizada neste coletor;;Biometrics updated on this device;Biometría actualizada en este dispositivo;components/autocadastro/AutoCadastro.tsx
+Biometria cadastrada;;Biometrics registered;Biometría registrada;components/autocadastro/AutoCadastro.tsx
+Biometria cadastrada neste coletor;;Biometrics registered on this device;Biometría registrada en este dispositivo;components/autocadastro/AutoCadastro.tsx
+Biometria cadastrada no próprio posto;;Biometrics registered at the site itself;Biometría registrada en el propio puesto;components/intro/IntroCarousel.tsx
+Biometrias;;Biometrics;Biometrías;components/biometria/BiometriaOffcanvas.tsx
+Biometrias do posto e modo quiosque (login do TirvuAdm);;Site biometrics and kiosk mode (TirvuAdm login);Biometrías del puesto y modo quiosco (inicio de sesión de TirvuAdm);screens/Home.tsx
+Bloqueio total;;Full lock;Bloqueo total;components/biometria/PainelQuiosque.tsx
+Botão de pânico. Segure por dois segundos para enviar o alerta à central.;;Panic button. Hold for two seconds to send the alert to the center.;Botón de pánico. Manténgalo presionado dos segundos para enviar la alerta a la central.;components/terminal/BotoesTerminal.tsx
+Build de teste — nenhum ponto foi registrado.;;Test build — no punch was recorded.;Build de prueba — no se registró ninguna marcación.;screens/Reconhecimento.tsx
+Buscar pelo nome ({total} {v});;Search by name ({total} {v});Buscar por nombre ({total} {v});components/terminal/LivroOcorrencia.tsx
+Buscar pelo nome...;;Search by name...;Buscar por nombre...;components/biometria/RelatorioRegistros.tsx
+Buscar por nome ou CPF...;;Search by name or CPF...;Buscar por nombre o CPF...;"components/biometria/BiometriaOffcanvas.tsx; components/biometria/CapturaBiometria.tsx"
+CHECKLIST;;CHECKLIST;LISTA DE VERIFICACIÓN;components/terminal/ChecklistTerminal.tsx
+CPF inválido;;Invalid CPF;CPF inválido;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+CPF não cadastrado no Tirvu+;;CPF not registered in Tirvu+;CPF no registrado en Tirvu+;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+CPF não encontrado (sem conexão);;CPF not found (no connection);CPF no encontrado (sin conexión);"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Cadastrar;;Register;Registrar;screens/Reconhecimento.tsx
+Cadastrar assim mesmo;;Register anyway;Registrar de todos modos;components/biometria/CapturaBiometria.tsx
+Cadastre a sua biometria facial;;Register your facial biometrics;Registre su biometría facial;components/autocadastro/AutoCadastro.tsx
+Cadastre a sua biometria pelo CPF;;Register your biometrics with your CPF;Registre su biometría con el CPF;screens/Home.tsx
+Cadastro;;Registration;Registro;"components/autocadastro/AutoCadastro.tsx; screens/Home.tsx"
+Cadastro de biometrias do posto;;Site biometrics registration;Registro de biometrías del puesto;components/biometria/BiometriaOffcanvas.tsx
+Cadastro de biometrias do posto (login do TirvuAdm);;Site biometrics registration (TirvuAdm login);Registro de biometrías del puesto (inicio de sesión de TirvuAdm);screens/Home.tsx
+Cadastro inativo;;Inactive registration;Registro inactivo;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Cadastro inativo.;;Inactive registration.;Registro inactivo.;services/PontoRegras.ts
+Cadastro indisponível neste app;;Registration unavailable in this app;Registro no disponible en esta app;components/biometria/CapturaBiometria.tsx
+Cadastro marcado para não registrar ponto.;;Registration marked not to record punches.;Registro marcado para no registrar marcaciones.;services/PontoRegras.ts
+Cancelar;;Cancel;Cancelar;"components/autocadastro/AutoCadastro.tsx; components/biometria/BiometriaOffcanvas.tsx; components/biometria/PainelQuiosque.tsx; components/reconhecimento/PontoPorCpf.tsx; components/terminal/CameraCarimbo.tsx; screens/Home.tsx"
+Carregando o cadastro da empresa...;;Loading the company's records...;Cargando el registro de la empresa...;components/biometria/CapturaBiometria.tsx
+Carregando o cadastro...;;Loading the records...;Cargando el registro...;components/biometria/CapturaBiometria.tsx
+Carregando os nomes...;;Loading the names...;Cargando los nombres...;components/terminal/LivroOcorrencia.tsx
+Checklist enviado;;Checklist sent;Lista de verificación enviada;components/terminal/ChecklistTerminal.tsx
+Chegue mais perto da câmera;;Come closer to the camera;Acérquese más a la cámara;screens/Reconhecimento.tsx
+Chegue um pouco mais perto;;Come a little closer;Acérquese un poco más;screens/Reconhecimento.tsx
+Colaborador;;Employee;Colaborador;"components/biometria/RelatorioRegistros.tsx; screens/Home.tsx"
+Coletor em descanso;;Device resting;Dispositivo en descanso;components/home/TelaDescansoAtividade.tsx
+Coletor em descanso, fora do horário de atividade. Volta às {inicio}.;;Device resting, outside active hours. Back at {inicio}.;Dispositivo en descanso, fuera del horario de actividad. Vuelve a las {inicio}.;components/home/TelaDescansoAtividade.tsx
+Coletor liberado;;Device released;Dispositivo liberado;components/autocadastro/AutoCadastro.tsx
+Coletor não vinculado;;Device not linked;Dispositivo no vinculado;contexts/TabAuthContext.tsx
+Coletor não vinculado.;;Device not linked.;Dispositivo no vinculado.;services/Terminal.ts
+Com biometria;;With biometrics;Con biometría;components/biometria/BiometriaOffcanvas.tsx
+Com problema;;With issues;Con problemas;components/biometria/BiometriaOffcanvas.tsx
+Começar;;Start;Comenzar;components/intro/IntroCarousel.tsx
+Conceder e Iniciar;;Grant and start;Conceder y comenzar;screens/Permissions.tsx
+Concluir;;Finish;Concluir;components/autocadastro/AutoCadastro.tsx
+Conferindo...;;Checking...;Verificando...;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Confira a grafia ou toque em;;Check the spelling or tap;Verifique la ortografía o toque;components/terminal/LivroOcorrencia.tsx
+Confira os dados antes de vincular;;Check the details before linking;Verifique los datos antes de vincular;components/onboarding/LeitorQrVinculo.tsx
+Confira os números digitados e tente de novo.;;Check the numbers you typed and try again.;Verifique los números escritos e intente de nuevo.;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Confira se é o coletor certo. Vincular o aparelho errado tira o ponto do posto de quem estava usando aquele TAB.;;Make sure it's the right device. Linking the wrong device removes punching from the site of whoever was using that TAB.;Verifique que sea el dispositivo correcto. Vincular el aparato equivocado quita la marcación del puesto de quien usaba ese TAB.;components/onboarding/LeitorQrVinculo.tsx
+Confirmar e vincular;;Confirm and link;Confirmar y vincular;components/onboarding/LeitorQrVinculo.tsx
+Continuar;;Continue;Continuar;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Continuar assim;;Continue like this;Continuar así;components/autocadastro/AutoCadastro.tsx
+Continue segurando...;;Keep holding...;Siga presionando...;components/terminal/BotoesTerminal.tsx
+Câmera bloqueada;;Camera blocked;Cámara bloqueada;screens/Reconhecimento.tsx
+Câmera indisponível.;;Camera unavailable.;Cámara no disponible.;components/terminal/CameraCarimbo.tsx
+Código {0}{1};;Code {0}{1};Código {0}{1};components/home/PostosPermitidos.tsx
+Dados incompletos para cadastrar sem conexão.;;Incomplete data to register without connection.;Datos incompletos para registrar sin conexión.;services/FaceGaleria.ts
+Data inválida (dd/mm/aaaa);;Invalid date (dd/mm/yyyy);Fecha inválida (dd/mm/aaaa);services/ChecklistTerminalForm.ts
+De outro Tirvu ID: sobe quando o tablet voltar a ser vinculado a ele.;;From another Tirvu ID: uploads when the tablet is linked to it again.;De otro Tirvu ID: se envía cuando la tablet vuelva a vincularse a él.;components/biometria/RelatorioRegistros.tsx
+Depois de {descreverTempo} parado na tela inicial do coletor, com ou sem modo quiosque. O tempo é o limite da tela do Android (Configurações → Tela).;;After {descreverTempo} idle on the device's home screen, with or without kiosk mode. The time is the Android screen timeout (Settings → Display).;Después de {descreverTempo} inactivo en la pantalla de inicio del dispositivo, con o sin modo quiosco. El tiempo es el límite de pantalla de Android (Ajustes → Pantalla).;components/biometria/PainelQuiosque.tsx
+Desativado neste tablet;;Disabled on this tablet;Desactivado en esta tablet;components/biometria/PainelQuiosque.tsx
+Desativar;;Disable;Desactivar;components/biometria/PainelQuiosque.tsx
+Desativar modo quiosque;;Disable kiosk mode;Desactivar modo quiosco;components/biometria/PainelQuiosque.tsx
+Desativar o modo quiosque?;;Disable kiosk mode?;¿Desactivar el modo quiosco?;components/biometria/PainelQuiosque.tsx
+Descreva a ocorrência com o máximo de detalhes;;Describe the incident in as much detail as possible;Describa la incidencia con el máximo de detalles;components/terminal/LivroOcorrencia.tsx
+Desvincular;;Unlink;Desvincular;screens/Home.tsx
+Desvincular este dispositivo?;;Unlink this device?;¿Desvincular este dispositivo?;screens/Home.tsx
+Digite seu nome completo;;Type your full name;Escriba su nombre completo;components/terminal/LivroOcorrencia.tsx
+Digite seu nome.;;Type your name.;Escriba su nombre.;components/terminal/LivroOcorrencia.tsx
+ENTRADA;;CLOCK IN;ENTRADA;components/reconhecimento/PerguntaSentido.tsx
+ENTRADA EXTRA;;EXTRA CLOCK IN;ENTRADA EXTRA;components/reconhecimento/PerguntaSentido.tsx
+ENTRADA EXTRA {n};;EXTRA CLOCK IN {n};ENTRADA EXTRA {n};components/reconhecimento/PerguntaSentido.tsx
+Ela continua neste coletor;;This person remains on this device;Esta persona sigue en este dispositivo;components/biometria/BiometriaOffcanvas.tsx
+Entendi;;Got it;Entendido;"components/AtualizarAppModal.tsx; components/biometria/CapturaBiometria.tsx"
+Entra assim que o tablet estiver desbloqueado na tela do coletor.;;Starts as soon as the tablet is unlocked on the device screen.;Entra en cuanto la tablet esté desbloqueada en la pantalla del dispositivo.;components/biometria/PainelQuiosque.tsx
+Entrada extra registrada em {0} às {1};;Extra clock-in recorded on {0} at {1};Entrada extra registrada el {0} a las {1};screens/Reconhecimento.tsx
+Entrada registrada em {0} às {1};;Clock-in recorded on {0} at {1};Entrada registrada el {0} a las {1};screens/Reconhecimento.tsx
+Entrada {n};;Clock in {n};Entrada {n};"services/PontoRegras.ts (rotuloDoTipo, tipo extra; via TM)"
+Entrar;;Sign in;Ingresar;components/biometria/BiometriaOffcanvas.tsx
+Entre com o seu e-mail e senha do TirvuAdm para cadastrar ou excluir biometrias deste posto.;;Sign in with your TirvuAdm e-mail and password to register or delete biometrics for this site.;Ingrese con su correo y contraseña de TirvuAdm para registrar o eliminar biometrías de este puesto.;components/biometria/BiometriaOffcanvas.tsx
+Enviado há {haQuanto}, sem resposta do servidor.;;Sent {haQuanto} ago, no response from the server.;Enviado hace {haQuanto}, sin respuesta del servidor.;components/biometria/RelatorioRegistros.tsx
+Enviando alerta...;;Sending alert...;Enviando alerta...;components/terminal/AlertaPanico.tsx
+Enviando arquivo {atual} de {total}...;;Sending file {atual} of {total}...;Enviando archivo {atual} de {total}...;components/terminal/ChecklistTerminal.tsx
+Enviando arquivo...;;Sending file...;Enviando archivo...;components/terminal/ChecklistTerminal.tsx
+Enviando...;;Sending...;Enviando...;"components/terminal/ChecklistTerminal.tsx; components/terminal/LivroOcorrencia.tsx"
+Enviar;;Send;Enviar;components/terminal/LivroOcorrencia.tsx
+Enviar agora;;Send now;Enviar ahora;components/biometria/RelatorioRegistros.tsx
+Enviar checklist;;Send checklist;Enviar lista de verificación;components/terminal/ChecklistTerminal.tsx
+Erro ao consultar o Tirvu ID;;Error looking up the Tirvu ID;Error al consultar el Tirvu ID;contexts/TabAuthContext.tsx
+Erro ao consultar o Tirvu TAB;;Error looking up the Tirvu TAB;Error al consultar el Tirvu TAB;contexts/TabAuthContext.tsx
+Erro ao registrar o ponto;;Error recording the punch;Error al registrar la marcación;screens/Reconhecimento.tsx
+Erro inesperado;;Unexpected error;Error inesperado;components/biometria/CapturaBiometria.tsx
+Escolha a pessoa para registrar o ponto. A batida é real: passa pela mesma fila offline e pelo mesmo payload do fluxo normal. Só a identificação pelo rosto está sendo pulada.;;Choose the person to record the punch for. The punch is real: it goes through the same offline queue and the same payload as the normal flow. Only face identification is being skipped.;Elija a la persona para registrar la marcación. La marcación es real: pasa por la misma cola sin conexión y el mismo payload del flujo normal. Solo se omite la identificación por el rostro.;components/reconhecimento/SemReconhecimento.tsx
+Escolha seu nome na lista ou digite-o.;;Choose your name from the list or type it.;Elija su nombre en la lista o escríbalo.;components/terminal/LivroOcorrencia.tsx
+Escolher como tela inicial;;Choose as home screen;Elegir como pantalla de inicio;components/biometria/PainelQuiosque.tsx
+Escolher meu nome na lista;;Choose my name from the list;Elegir mi nombre en la lista;components/terminal/LivroOcorrencia.tsx
+Escreva o que aconteceu.;;Write what happened.;Escriba lo que pasó.;components/terminal/LivroOcorrencia.tsx
+Esse Tirvu TAB já está em uso em um dispositivo no posto de serviço {posto}. Libere o TAB no TirvuAdm ou use outro código.;;This Tirvu TAB is already in use on a device at service site {posto}. Release the TAB in TirvuAdm or use another code.;Este Tirvu TAB ya está en uso en un dispositivo del puesto de servicio {posto}. Libere el TAB en TirvuAdm o use otro código.;contexts/TabAuthContext.tsx
+Esse rosto parece ser de outra pessoa;;This face seems to belong to another person;Este rostro parece ser de otra persona;components/biometria/CapturaBiometria.tsx
+Esta atualização é obrigatória: atualize pela {loja} para continuar usando o coletor.;;This update is mandatory: update through the {loja} to keep using the device.;Esta actualización es obligatoria: actualice por la {loja} para seguir usando el dispositivo.;components/AtualizarAppModal.tsx
+Esta pessoa já tinha foto cadastrada;;This person already had a registered photo;Esta persona ya tenía foto registrada;components/biometria/BiometriaOffcanvas.tsx
+Este CPF está inativo no cadastro da empresa e não pode registrar ponto. Procure o seu fiscal imediato.;;This CPF is inactive in the company's records and cannot record punches. Contact your immediate supervisor.;Este CPF está inactivo en el registro de la empresa y no puede registrar marcaciones. Busque a su supervisor inmediato.;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Este CPF não está no cadastro da empresa. Procure o seu fiscal imediato.;;This CPF is not in the company's records. Contact your immediate supervisor.;Este CPF no está en el registro de la empresa. Busque a su supervisor inmediato.;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Este CPF tem mais de um cadastro neste coletor. Confira o nome e o posto e toque no seu — é nele que o ponto vai ficar.;;This CPF has more than one registration on this device. Check the name and the site and tap yours — that is where the punch will go.;Este CPF tiene más de un registro en este dispositivo. Verifique el nombre y el puesto y toque el suyo — ahí quedará la marcación.;components/reconhecimento/PontoPorCpf.tsx
+Este CPF tem mais de um cadastro nos postos deste coletor. Confira o nome e o posto e toque no seu — é nele que a biometria e o ponto vão ficar.;;This CPF has more than one registration in this device's sites. Check the name and the site and tap yours — that is where the biometrics and the punch will go.;Este CPF tiene más de un registro en los puestos de este dispositivo. Verifique el nombre y el puesto y toque el suyo — ahí quedarán la biometría y la marcación.;components/autocadastro/AutoCadastro.tsx
+Este QR não é o de vínculo do coletor.;;This is not the device's link QR.;Este QR no es el de vinculación del dispositivo.;components/onboarding/LeitorQrVinculo.tsx
+Este Tirvu TAB está sem a lista de postos permitidos, então não dá para conferir a sua lotação. Abra 'Postos permitidos' no menu e atualize a lista.;;This Tirvu TAB has no list of allowed sites, so your assignment can't be checked. Open 'Allowed sites' in the menu and update the list.;Este Tirvu TAB no tiene la lista de puestos permitidos, así que no se puede verificar su asignación. Abra 'Puestos permitidos' en el menú y actualice la lista.;components/autocadastro/AutoCadastro.tsx
+Este Tirvu TAB está sem a lista de postos permitidos, então não dá para conferir a sua lotação. Chame o fiscal.;;This Tirvu TAB has no list of allowed sites, so your assignment can't be checked. Call the supervisor.;Este Tirvu TAB no tiene la lista de puestos permitidos, así que no se puede verificar su asignación. Llame al supervisor.;components/reconhecimento/PontoPorCpf.tsx
+Este aparelho vira o coletor: fica fixo no posto e toda a equipe bate o ponto nele.;;This device becomes the time clock: it stays fixed at the site and the whole team punches on it.;Este dispositivo se convierte en el reloj de marcación: queda fijo en el puesto y todo el equipo marca en él.;components/intro/IntroCarousel.tsx
+Este cadastro;;This registration;Este registro;components/reconhecimento/PontoPorCpf.tsx
+Este cadastro está marcado para não registrar ponto neste sistema. Se isso não estiver certo, procure o seu fiscal ou o RH.;;This registration is marked not to record punches in this system. If this is not right, contact your supervisor or HR.;Este registro está marcado para no registrar marcaciones en este sistema. Si esto no es correcto, busque a su supervisor o a RR. HH.;components/reconhecimento/PontoPorCpf.tsx
+Este coletor ainda não baixou a lista de colaboradores dos postos que atende, então não dá para conferir o seu CPF sem internet. Tente de novo quando a conexão voltar ou procure o seu fiscal.;;This device hasn't downloaded the list of employees of the sites it serves yet, so your CPF can't be checked without internet. Try again when the connection is back or contact your supervisor.;Este dispositivo aún no descargó la lista de colaboradores de los puestos que atiende, así que no se puede verificar su CPF sin internet. Intente de nuevo cuando vuelva la conexión o busque a su supervisor.;components/reconhecimento/PontoPorCpf.tsx
+Este coletor ainda não baixou a lista de colaboradores dos postos que atende, então não dá para conferir o seu CPF sem internet. Tente de novo quando a conexão voltar.;;This device hasn't downloaded the list of employees of the sites it serves yet, so your CPF can't be checked without internet. Try again when the connection is back.;Este dispositivo aún no descargó la lista de colaboradores de los puestos que atiende, así que no se puede verificar su CPF sin internet. Intente de nuevo cuando vuelva la conexión.;components/autocadastro/AutoCadastro.tsx
+Este coletor ainda não tem as biometrias do posto carregadas, então não dá para conferir o seu cadastro sem internet. Nada foi gravado: o cadastro volta a funcionar quando a conexão voltar.;;This device doesn't have the site's biometrics loaded yet, so your registration can't be checked without internet. Nothing was saved: registration works again when the connection is back.;Este dispositivo aún no tiene cargadas las biometrías del puesto, así que no se puede verificar su registro sin internet. No se guardó nada: el registro vuelve a funcionar cuando vuelva la conexión.;components/autocadastro/AutoCadastro.tsx
+Este coletor está com a versão {0} do Tirvu Tab, e a versão atual é a {1}.;;This device is on version {0} of Tirvu Tab, and the current version is {1}.;Este dispositivo está con la versión {0} de Tirvu Tab, y la versión actual es la {1}.;components/AtualizarAppModal.tsx
+Este coletor não atende o seu posto;;This device does not serve your site;Este dispositivo no atiende su puesto;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Este coletor não tem uma foto conferida do seu cadastro para comparar com a nova, então a troca não pode ser feita aqui. Nada foi alterado. Peça ao seu fiscal ou ao RH para trocar a sua foto no TirvuAdm.;;This device has no verified photo of your registration to compare with the new one, so the change can't be done here. Nothing was changed. Ask your supervisor or HR to change your photo in TirvuAdm.;Este dispositivo no tiene una foto verificada de su registro para comparar con la nueva, así que el cambio no se puede hacer aquí. No se cambió nada. Pida a su supervisor o a RR. HH. que cambie su foto en TirvuAdm.;components/biometria/CapturaBiometria.tsx
+Este ponto fica no dia {data}.;;This punch goes to {data}.;Esta marcación queda en el día {data}.;components/reconhecimento/PerguntaSentido.tsx
+Este posto ainda não tem biometrias válidas cadastradas. Procure o seu fiscal.;;This site has no valid biometrics registered yet. Contact your supervisor.;Este puesto aún no tiene biometrías válidas registradas. Busque a su supervisor.;services/FaceMatcher.ts
+Este rosto já está cadastrado;;This face is already registered;Este rostro ya está registrado;components/biometria/CapturaBiometria.tsx
+Este tablet está preparado para o bloqueio total: o TirvuTab é o proprietário do aparelho. Para trocar o tablet de função ou desinstalar o app, libere o aparelho antes.;;This tablet is prepared for full lock: TirvuTab is the device owner. To change the tablet's role or uninstall the app, release the device first.;Esta tablet está preparada para el bloqueo total: TirvuTab es el propietario del dispositivo. Para cambiar la función de la tablet o desinstalar la app, libere el dispositivo antes.;components/biometria/PainelQuiosque.tsx
+Está vinculado a um dispositivo no posto {0}. Libere o TAB no TirvuAdm ou informe outro código.;;It is linked to a device at site {0}. Release the TAB in TirvuAdm or enter another code.;Está vinculado a un dispositivo en el puesto {0}. Libere el TAB en TirvuAdm o informe otro código.;screens/Onboarding.tsx
+Estão guardados neste tablet e sobem quando houver conexão com o servidor. Toque para ver o relatório.;;They are stored on this tablet and upload when there is a connection to the server. Tap to see the report.;Están guardados en esta tablet y se envían cuando haya conexión con el servidor. Toque para ver el informe.;components/biometria/BiometriaOffcanvas.tsx
+Existe um lançamento de {v} que impede o registro de ponto agora. Procure o seu fiscal ou o RH.;;There is a {v} entry that prevents punching right now. Contact your supervisor or HR.;Existe un registro de {v} que impide la marcación ahora. Busque a su supervisor o a RR. HH.;services/PontoRegras.ts
+Existem {pendentesAgora} batida(s) ainda não enviadas. Elas continuam salvas no aparelho, mas só serão enviadas quando o mesmo Tirvu ID voltar a ser usado aqui.;;There are {pendentesAgora} punch(es) not sent yet. They remain saved on the device, but will only be sent when the same Tirvu ID is used here again.;Hay {pendentesAgora} marcación(es) aún no enviadas. Siguen guardadas en el dispositivo, pero solo se enviarán cuando el mismo Tirvu ID se vuelva a usar aquí.;screens/Home.tsx
+FILA DE ENVIO;;UPLOAD QUEUE;COLA DE ENVÍO;components/home/MovimentoDoPosto.tsx
+FORA DO HORÁRIO DE ATIVIDADE;;OUTSIDE ACTIVE HOURS;FUERA DEL HORARIO DE ACTIVIDAD;components/home/TelaDescansoAtividade.tsx
+Falha ao cadastrar a biometria;;Biometric enrollment failed;Falla al registrar la biometría;services/FaceGaleria.ts
+Falha ao conectar com a API;;Failed to connect to the API;Falla al conectar con la API;services/Api.tsx
+Falha ao desvincular a biometria;;Failed to unlink the biometrics;Error al desvincular la biometría;services/FaceGaleria.ts
+Falha ao enviar o arquivo;;Failed to send the file;Error al enviar el archivo;services/Api.tsx
+Falha ao falar com o servidor. Tente novamente em instantes.;;Failed to reach the server. Try again in a moment.;Error al comunicarse con el servidor. Intente nuevamente en unos instantes.;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Falha ao gerar embedding;;Failed to generate embedding;Falla al generar el embedding;services/FaceRecognition.ts
+Falha ao guardar no aparelho.;;Failed to store on the device.;Error al guardar en el dispositivo.;services/Terminal.ts
+Falha ao preparar a foto;;Failed to prepare the photo;Error al preparar la foto;components/biometria/CapturaBiometria.tsx
+Falha ao salvar foto temporária;;Failed to save temporary photo;Falla al guardar la foto temporal;services/FaceRecognition.ts
+Falha na câmera.;;Camera failure.;Falla de la cámara.;components/terminal/CameraCarimbo.tsx
+Falha na requisição ({status});;Request failed ({status});Falla en la solicitud ({status});"services/Api.tsx (erro montado; via TM)"
+Falha no envio do arquivo ({status});;File upload failed ({status});Falla en el envío del archivo ({status});"services/Api.tsx (erro montado; via TM)"
+Falta escolher o TirvuTab como tela inicial do Android.;;TirvuTab still needs to be chosen as the Android home screen.;Falta elegir TirvuTab como pantalla de inicio de Android.;components/biometria/PainelQuiosque.tsx
+Faltam módulos nativos;;Native modules missing;Faltan módulos nativos;components/reconhecimento/SemReconhecimento.tsx
+Fechar;;Close;Cerrar;"components/terminal/AlertaPanico.tsx; components/terminal/LivroOcorrencia.tsx"
+Fechar o vídeo;;Close the video;Cerrar el video;components/terminal/ChecklistTerminal.tsx
+Fechar sem enviar;;Close without sending;Cerrar sin enviar;components/terminal/ChecklistTerminal.tsx
+Fique de frente para a câmera e tente de novo.;;Face the camera and try again.;Póngase de frente a la cámara e intente de nuevo.;services/FaceMatcher.ts
+Fique de frente para a câmera, em um lugar iluminado, sem boné, óculos escuros ou máscara.;;Face the camera, in a well-lit place, without a cap, sunglasses or mask.;Póngase de frente a la cámara, en un lugar iluminado, sin gorra, lentes oscuros ni mascarilla.;services/FaceMatcher.ts
+Fique parado por um instante;;Stay still for a moment;Quédese quieto un instante;screens/Reconhecimento.tsx
+Fique parado...;;Hold still...;Quédese quieto...;screens/Reconhecimento.tsx
+Fora do horário permitido (mínimo {limite}h), conforme a Jornada de Trabalho.;;Outside the allowed time (minimum {limite}h), as set in the Work Schedule.;Fuera del horario permitido (mínimo {limite}h), según la Jornada de Trabajo.;services/PontoRegras.ts
+Fora do horário permitido (mínimo {limite}h), conforme o Posto de Serviço.;;Outside the allowed time (minimum {limite}h), as set in the Service Site.;Fuera del horario permitido (mínimo {limite}h), según el Puesto de Servicio.;services/PontoRegras.ts
+Foram registrados quando o tablet estava vinculado a outra empresa. Ficam guardados e só sobem quando ele voltar a ser vinculado a ela.;;They were recorded when the tablet was linked to another company. They stay stored and only upload when it is linked to it again.;Se registraron cuando la tablet estaba vinculada a otra empresa. Quedan guardados y solo se envían cuando vuelva a vincularse a ella.;components/biometria/RelatorioRegistros.tsx
+Foto vazia ou inválida;;Empty or invalid photo;Foto vacía o inválida;services/FaceRecognition.ts
+Fotos que não casam entre si;;Photos that don't match each other;Fotos que no coinciden entre sí;components/biometria/BiometriaOffcanvas.tsx
+Gravado;;Saved;Guardado;components/biometria/RelatorioRegistros.tsx
+Gravados;;Saved;Guardados;components/biometria/RelatorioRegistros.tsx
+Gravando áudio;;Recording audio;Grabando audio;components/terminal/GravadorAudio.tsx
+Gravar vídeo;;Record video;Grabar video;components/terminal/CameraCarimbo.tsx
+Gravar vídeo (até 30 s);;Record video (up to 30 s);Grabar video (hasta 30 s);components/terminal/ChecklistTerminal.tsx
+Gravar áudio (até 3 min);;Record audio (up to 3 min);Grabar audio (hasta 3 min);components/terminal/ChecklistTerminal.tsx
+Gravação muito curta: fale por pelo menos 1 segundo.;;Recording too short: speak for at least 1 second.;Grabación muy corta: hable al menos 1 segundo.;components/terminal/GravadorAudio.tsx
+Guardado no tablet há {haQuanto}, esperando conexão com o servidor.;;Stored on the tablet {haQuanto} ago, waiting for a connection to the server.;Guardado en la tablet hace {haQuanto}, esperando conexión con el servidor.;components/biometria/RelatorioRegistros.tsx
+Guardando a foto...;;Saving the photo...;Guardando la foto...;components/terminal/CameraCarimbo.tsx
+Guardando o vídeo...;;Saving the video...;Guardando el video...;components/terminal/CameraCarimbo.tsx
+HH:MM;;HH:MM;HH:MM;components/terminal/ChecklistTerminal.tsx
+Hoje;;Today;Hoy;components/terminal/ChecklistTerminal.tsx
+Hora inválida (HH:MM);;Invalid time (HH:MM);Hora inválida (HH:MM);services/ChecklistTerminalForm.ts
+INATIVO;;INACTIVE;INACTIVO;components/biometria/CapturaBiometria.tsx
+Identidade não confirmada;;Identity not confirmed;Identidad no confirmada;screens/Reconhecimento.tsx
+Identifica ESTE dispositivo e o posto onde o ponto será registrado.;;Identifies THIS device and the site where the punch will be recorded.;Identifica ESTE dispositivo y el puesto donde se registrará la marcación.;screens/Onboarding.tsx
+Identifica a EMPRESA. É o mesmo código usado no portal.;;Identifies the COMPANY. It's the same code used in the portal.;Identifica la EMPRESA. Es el mismo código usado en el portal.;screens/Onboarding.tsx
+Identificando...;;Identifying...;Identificando...;screens/Reconhecimento.tsx
+Idioma;;Language;Idioma;components/idioma/SeletorIdioma.tsx
+Iluminação ruim;;Poor lighting;Mala iluminación;components/biometria/CapturaBiometria.tsx
+Imagem tremida;;Shaky image;Imagen movida;components/biometria/CapturaBiometria.tsx
+Incluir;;Add;Agregar;components/biometria/BiometriaOffcanvas.tsx
+Informe o Tirvu ID;;Enter the Tirvu ID;Informe el Tirvu ID;screens/Onboarding.tsx
+Informe o Tirvu TAB;;Enter the Tirvu TAB;Informe el Tirvu TAB;screens/Onboarding.tsx
+Informe o e-mail e a senha.;;Enter the email and password.;Ingrese el correo electrónico y la contraseña.;services/AdminAuth.ts
+Informe o seu CPF. Vamos conferir o seu cadastro e se este coletor atende o seu posto de serviço.;;Enter your CPF. We'll check your registration and whether this device serves your service site.;Informe su CPF. Vamos a verificar su registro y si este dispositivo atiende su puesto de servicio.;components/autocadastro/AutoCadastro.tsx
+Informe seu Tirvu ID;;Enter your Tirvu ID;Informe su Tirvu ID;"contexts/TabAuthContext.tsx; screens/Onboarding.tsx; services/Api.tsx"
+Informe seu Tirvu TAB;;Enter your Tirvu TAB;Informe su Tirvu TAB;"contexts/TabAuthContext.tsx; screens/Onboarding.tsx; services/Api.tsx"
+Informe um número;;Enter a number;Informe un número;services/ChecklistTerminalForm.ts
+Intervalo mínimo não cumprido (retorno a partir de {limite}h), conforme a Jornada de Trabalho.;;Minimum break not met (return from {limite}h), as set in the Work Schedule.;Intervalo mínimo no cumplido (regreso a partir de las {limite}h), según la Jornada de Trabajo.;services/PontoRegras.ts
+Intervalo mínimo não cumprido (retorno a partir de {limite}h), conforme o Posto de Serviço.;;Minimum break not met (return from {limite}h), as set in the Service Site.;Intervalo mínimo no cumplido (regreso a partir de las {limite}h), según el Puesto de Servicio.;services/PontoRegras.ts
+Já registrado às {hora};;Already recorded at {hora};Ya registrado a las {hora};components/reconhecimento/PerguntaSentido.tsx
+LANÇAMENTO OPERACIONAL;;OPERATIONAL ENTRY;REGISTRO OPERACIONAL;services/PontoRegras.ts
+Lendo os registros do tablet...;;Reading the tablet's records...;Leyendo los registros de la tablet...;components/biometria/RelatorioRegistros.tsx
+Ler outro QR;;Scan another QR;Leer otro QR;components/onboarding/LeitorQrVinculo.tsx
+Libera mais 2 registros (entrada e saída) só para hoje;;Unlocks 2 more records (in and out) for today only;Habilita 2 registros más (entrada y salida) solo para hoy;components/reconhecimento/PerguntaSentido.tsx
+Liberar;;Release;Liberar;components/biometria/PainelQuiosque.tsx
+Liberar aparelho;;Release device;Liberar dispositivo;components/biometria/PainelQuiosque.tsx
+Liberar este aparelho?;;Release this device?;¿Liberar este dispositivo?;components/biometria/PainelQuiosque.tsx
+Limpar busca;;Clear search;Borrar búsqueda;components/terminal/LivroOcorrencia.tsx
+Lista de registros ocultada neste coletor — configuração de privacidade do TirvuAdm.;;Record list hidden on this device — TirvuAdm privacy setting.;Lista de registros oculta en este dispositivo — configuración de privacidad de TirvuAdm.;components/home/MovimentoDoPosto.tsx
+Livro de ocorrências do posto: a central recebe na hora;;Site incident log: the center receives it right away;Bitácora de incidencias del puesto: la central la recibe al instante;screens/Home.tsx
+Login indisponível no servidor;;Login unavailable on the server;Inicio de sesión no disponible en el servidor;components/biometria/BiometriaOffcanvas.tsx
+Login/ValidarUsuario;;Login/ValidarUsuario;Login/ValidarUsuario;components/biometria/BiometriaOffcanvas.tsx
+Mantenha os olhos abertos;;Keep your eyes open;Mantenga los ojos abiertos;screens/Reconhecimento.tsx
+Modo de teste — nenhum ponto foi registrado;;Test mode — no punch was recorded;Modo de prueba — no se registró ninguna marcación;screens/Reconhecimento.tsx
+Modo depuração;;Debug mode;Modo depuración;components/reconhecimento/SemReconhecimento.tsx
+Modo quiosque;;Kiosk mode;Modo quiosco;components/biometria/PainelQuiosque.tsx
+Modo quiosque indisponível neste aparelho.;;Kiosk mode unavailable on this device.;Modo quiosco no disponible en este dispositivo.;services/Quiosque.ts
+Movimento de hoje;;Today's activity;Movimiento de hoy;screens/Home.tsx
+Muitas tentativas. Aguarde {seg}s antes de tentar de novo.;;Too many attempts. Wait {seg}s before trying again.;Demasiados intentos. Espere {seg}s antes de intentar de nuevo.;services/AdminAuth.ts
+Muito escuro ou muito claro. Procure um lugar com luz uniforme, sem contraluz.;;Too dark or too bright. Find a place with even light, without backlight.;Demasiado oscuro o demasiado claro. Busque un lugar con luz uniforme, sin contraluz.;components/biometria/CapturaBiometria.tsx
+Nada pendente no tablet. Os desfechos do servidor foram atualizados.;;Nothing pending on the tablet. The server outcomes were updated.;Nada pendiente en la tablet. Los resultados del servidor se actualizaron.;components/biometria/RelatorioRegistros.tsx
+Nenhum colaborador carregado para este posto.;;No employees loaded for this site.;Ningún colaborador cargado para este puesto.;components/biometria/BiometriaOffcanvas.tsx
+Nenhum colaborador carregado.;;No employees loaded.;Ningún colaborador cargado.;components/biometria/CapturaBiometria.tsx
+Nenhum colaborador carregado. Verifique o vínculo do TirvuTab e a conexão com o T-ARC.;;No employees loaded. Check the TirvuTab link and the connection to T-ARC.;Ningún colaborador cargado. Verifique la vinculación de TirvuTab y la conexión con T-ARC.;components/reconhecimento/SemReconhecimento.tsx
+Nenhum nome com “{trim}”.;;No name with “{trim}”.;Ningún nombre con “{trim}”.;components/terminal/LivroOcorrencia.tsx
+Nenhum ponto registrado ainda;;No punch recorded yet;Ninguna marcación registrada aún;screens/Home.tsx
+Nenhum posto vinculado a este Tirvu TAB;;No site linked to this Tirvu TAB;Ningún puesto vinculado a este Tirvu TAB;components/home/PostosPermitidos.tsx
+"Nenhum posto vinculado a este Tirvu TAB.
+Vincule os postos no TirvuAdm.";;"No site linked to this Tirvu TAB.
+Link the sites in TirvuAdm.";"Ningún puesto vinculado a este Tirvu TAB.
+Vincule los puestos en TirvuAdm.";components/home/PostosPermitidos.tsx
+Nenhum posto vinculado a este Tirvu TAB. Vincule no TirvuAdm.;;No site linked to this Tirvu TAB. Link it in TirvuAdm.;Ningún puesto vinculado a este Tirvu TAB. Vincúlelo en TirvuAdm.;contexts/TabAuthContext.tsx
+Nenhum registro com esse filtro.;;No records with this filter.;Ningún registro con este filtro.;components/biometria/RelatorioRegistros.tsx
+Nenhum registro guardado neste tablet.;;No records stored on this tablet.;Ningún registro guardado en esta tablet.;components/biometria/RelatorioRegistros.tsx
+Nenhum registro pendente no tablet;;No pending records on the tablet;Ningún registro pendiente en la tablet;components/biometria/RelatorioRegistros.tsx
+"Nenhum registro subiu agora; {depois} continua(m) no tablet.";;"No record uploaded now; {depois} still on the tablet.";"Ningún registro se envió ahora; {depois} sigue(n) en la tablet.";components/biometria/RelatorioRegistros.tsx
+Nenhum rosto identificado na foto cadastrada;;No face identified in the registered photo;Ningún rostro identificado en la foto registrada;services/FaceRecognition.ts
+Nenhuma batida ainda hoje.;;No punches yet today.;Ninguna marcación aún hoy.;components/home/MovimentoDoPosto.tsx
+Nenhuma batida ainda. Ontem foram {ontemTotal}.;;No punches yet. Yesterday there were {ontemTotal}.;Ninguna marcación aún. Ayer fueron {ontemTotal}.;components/home/MovimentoDoPosto.tsx
+Nenhuma biometria vinculada a este coletor;;No biometrics linked to this device;Ninguna biometría vinculada a este dispositivo;screens/Home.tsx
+Nenhuma captura serviu como biometria. Verifique o enquadramento e a luz, e tente de novo.;;No capture worked as biometrics. Check the framing and the light, and try again.;Ninguna captura sirvió como biometría. Verifique el encuadre y la luz, e intente de nuevo.;components/biometria/CapturaBiometria.tsx
+Ninguém bateu ponto neste coletor nas últimas 24 horas, então não há lista de nomes. Digite o seu.;;Nobody punched on this device in the last 24 hours, so there is no list of names. Type yours.;Nadie marcó en este dispositivo en las últimas 24 horas, así que no hay lista de nombres. Escriba el suyo.;components/terminal/LivroOcorrencia.tsx
+Ninguém bateu ponto neste coletor nas últimas 24 horas.;;Nobody punched on this device in the last 24 hours.;Nadie marcó en este dispositivo en las últimas 24 horas.;components/terminal/LivroOcorrencia.tsx
+Ninguém encontrado com esse filtro.;;Nobody found with this filter.;No se encontró a nadie con este filtro.;components/biometria/BiometriaOffcanvas.tsx
+Ninguém encontrado com esse nome ou CPF.;;Nobody found with this name or CPF.;No se encontró a nadie con este nombre o CPF.;components/biometria/CapturaBiometria.tsx
+Ninguém sai do TirvuTab sem desativar aqui.;;Nobody leaves TirvuTab without disabling it here.;Nadie sale de TirvuTab sin desactivarlo aquí.;components/biometria/PainelQuiosque.tsx
+No registro por CPF a foto do seu rosto é obrigatória, e o ponto NÃO foi registrado. Olhe para a câmera, sem boné nem máscara, e toque em Bater ponto com CPF de novo.;;When punching by CPF a photo of your face is required, and the punch was NOT recorded. Look at the camera, without a cap or mask, and tap Punch with CPF again.;En la marcación por CPF la foto de su rostro es obligatoria, y la marcación NO se registró. Mire a la cámara, sin gorra ni mascarilla, y toque Marcar con CPF de nuevo.;screens/Reconhecimento.tsx
+No registro por CPF a foto do seu rosto é obrigatória, e o ponto NÃO foi registrado. Tire o boné ou a máscara, olhe para a câmera e toque em Continuar para tentar de novo.;;When punching by CPF a photo of your face is required, and the punch was NOT recorded. Take off the cap or mask, look at the camera and tap Continue to try again.;En la marcación por CPF la foto de su rostro es obligatoria, y la marcación NO se registró. Quítese la gorra o la mascarilla, mire a la cámara y toque Continuar para intentar de nuevo.;components/reconhecimento/PontoPorCpf.tsx
+No tablet;;On the tablet;En la tablet;components/biometria/RelatorioRegistros.tsx
+Não apareceu nada? Abrir nas configurações do Android;;Nothing showed up? Open in Android settings;¿No apareció nada? Abrir en los ajustes de Android;components/biometria/PainelQuiosque.tsx
+Não conferimos que é você;;We couldn't confirm it's you;No pudimos confirmar que es usted;components/biometria/CapturaBiometria.tsx
+Não conseguimos identificar você;;We couldn't identify you;No pudimos identificarlo;screens/Reconhecimento.tsx
+Não conseguimos ver seu rosto;;We can't see your face;No podemos ver su rostro;services/FaceMatcher.ts
+Não encontramos o seu rosto na foto;;We didn't find your face in the photo;No encontramos su rostro en la foto;components/reconhecimento/PontoPorCpf.tsx
+Não estou na lista;;I'm not on the list;No estoy en la lista;components/terminal/LivroOcorrencia.tsx
+Não foi possível abrir a câmera.;;Could not open the camera.;No fue posible abrir la cámara.;components/terminal/CameraCarimbo.tsx
+Não foi possível atualizar os postos.;;Could not update the sites.;No fue posible actualizar los puestos.;components/home/PostosPermitidos.tsx
+Não foi possível carregar os postos.;;Could not load the sites.;No fue posible cargar los puestos.;components/home/PostosPermitidos.tsx
+Não foi possível consultar;;Could not check;No fue posible consultar;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Não foi possível consultar os postos agora;;Could not look up the sites right now;No fue posible consultar los puestos ahora;contexts/TabAuthContext.tsx
+Não foi possível entrar.;;Could not sign in.;No fue posible ingresar.;components/biometria/BiometriaOffcanvas.tsx
+Não foi possível enviar o alerta;;Could not send the alert;No fue posible enviar la alerta;components/terminal/AlertaPanico.tsx
+Não foi possível enviar. Tente de novo.;;Could not send. Try again.;No fue posible enviar. Intente de nuevo.;components/terminal/ChecklistTerminal.tsx
+Não foi possível gravar o áudio.;;Could not record the audio.;No fue posible grabar el audio.;components/terminal/GravadorAudio.tsx
+Não foi possível guardar a assinatura no coletor.;;Could not store the signature on the device.;No fue posible guardar la firma en el dispositivo.;components/terminal/AssinaturaTerminal.tsx
+Não foi possível guardar a foto no coletor.;;Could not store the photo on the device.;No fue posible guardar la foto en el dispositivo.;components/terminal/CameraCarimbo.tsx
+Não foi possível guardar o vídeo no coletor.;;Could not store the video on the device.;No fue posible guardar el video en el dispositivo.;components/terminal/CameraCarimbo.tsx
+Não foi possível guardar o áudio no coletor.;;Could not store the audio on the device.;No fue posible guardar el audio en el dispositivo.;components/terminal/GravadorAudio.tsx
+Não foi possível iniciar a gravação do áudio.;;Could not start the audio recording.;No fue posible iniciar la grabación del audio.;components/terminal/GravadorAudio.tsx
+Não foi possível ler o rosto;;Could not read the face;No fue posible leer el rostro;components/biometria/CapturaBiometria.tsx
+Não foi possível localizar olhos, nariz e boca. Tire boné, óculos escuros ou máscara e tente de novo.;;Could not find eyes, nose and mouth. Take off the cap, sunglasses or mask and try again.;No fue posible ubicar ojos, nariz y boca. Quítese la gorra, los lentes oscuros o la mascarilla e intente de nuevo.;components/biometria/CapturaBiometria.tsx
+Não foi possível processar a captura;;Could not process the capture;No fue posible procesar la captura;screens/Reconhecimento.tsx
+Não foi possível registrar. Tente de novo.;;Could not record. Try again.;No fue posible registrar. Intente de nuevo.;components/terminal/LivroOcorrencia.tsx
+Não foi possível remover;;Could not remove;No fue posible eliminar;components/biometria/BiometriaOffcanvas.tsx
+Não foi possível salvar;;Could not save;No fue posible guardar;components/biometria/CapturaBiometria.tsx
+Não foi possível tirar a sua foto;;Could not take your photo;No fue posible tomar su foto;screens/Reconhecimento.tsx
+Não foi possível usar esta foto. Tente de novo.;;Could not use this photo. Try again.;No fue posible usar esta foto. Intente de nuevo.;services/FaceGaleria.ts
+Não gravado;;Not saved;No guardado;components/biometria/RelatorioRegistros.tsx
+Não gravado: {v};;Not saved: {v};No guardado: {v};components/biometria/RelatorioRegistros.tsx
+Não gravados;;Not saved;No guardados;components/biometria/RelatorioRegistros.tsx
+Não identificamos você;;We didn't identify you;No lo identificamos;services/FaceMatcher.ts
+Não registrada — {0};;Not recorded — {0};No registrada — {0};screens/Home.tsx
+Não subiram;;Not uploaded;No enviados;components/biometria/RelatorioRegistros.tsx
+Não vimos o seu rosto. Olhe para a câmera, sem boné nem máscara.;;We didn't see your face. Look at the camera, without a cap or mask.;No vimos su rostro. Mire a la cámara, sin gorra ni mascarilla.;components/reconhecimento/PontoPorCpf.tsx
+Não é possível registrar o ponto. Procure o seu fiscal ou o RH.;;The punch cannot be recorded. Contact your supervisor or HR.;No es posible registrar la marcación. Busque a su supervisor o a RR. HH.;services/PontoRegras.ts
+O Expo Go não embarca os módulos nativos do reconhecimento. Cadastrar aqui gravaria uma foto sem biometria utilizável. Use um dev build (expo run:android).;;Expo Go doesn't ship the native recognition modules. Registering here would save a photo without usable biometrics. Use a dev build (expo run:android).;Expo Go no incluye los módulos nativos del reconocimiento. Registrar aquí guardaría una foto sin biometría utilizable. Use un dev build (expo run:android).;components/biometria/CapturaBiometria.tsx
+O TirvuTab deixa de ser o proprietário do tablet. O bloqueio total só volta preparando o aparelho de novo pelo cabo USB. Use para trocar o tablet de função ou desinstalar o app.;;TirvuTab stops being the tablet's owner. Full lock only comes back by preparing the device again over the USB cable. Use it to change the tablet's role or uninstall the app.;TirvuTab deja de ser el propietario de la tablet. El bloqueo total solo vuelve preparando el dispositivo de nuevo por cable USB. Úselo para cambiar la función de la tablet o desinstalar la app.;components/biometria/PainelQuiosque.tsx
+O TirvuTab vira a tela principal deste tablet: abre sozinho ao ligar, volta pelo botão início e, com o tablet preparado, ninguém sai dele.;;TirvuTab becomes this tablet's main screen: it opens by itself on startup, comes back with the home button and, with the tablet prepared, nobody leaves it.;TirvuTab se convierte en la pantalla principal de esta tablet: se abre solo al encender, vuelve con el botón de inicio y, con la tablet preparada, nadie sale de él.;components/biometria/PainelQuiosque.tsx
+O colaborador chega, olha para a câmera e pronto. Nada de digitar CPF ou matrícula na fila.;;The employee arrives, looks at the camera and that's it. No typing CPF or employee number in the line.;El colaborador llega, mira a la cámara y listo. Nada de escribir CPF o matrícula en la fila.;components/intro/IntroCarousel.tsx
+O coletor está sem conexão. O alerta ficou PENDENTE e será enviado automaticamente assim que a internet voltar. Se puder, avise a central por outro meio.;;The device has no connection. The alert is PENDING and will be sent automatically as soon as the internet is back. If you can, notify the center by other means.;El dispositivo está sin conexión. La alerta quedó PENDIENTE y se enviará automáticamente en cuanto vuelva internet. Si puede, avise a la central por otro medio.;components/terminal/AlertaPanico.tsx
+O coletor não consegue identificar ninguém sem a câmera. Libere a permissão nas configurações do aparelho.;;The device can't identify anyone without the camera. Allow the permission in the device settings.;El dispositivo no puede identificar a nadie sin la cámara. Habilite el permiso en los ajustes del dispositivo.;screens/Reconhecimento.tsx
+O coletor não está reconhecendo você? Tire uma foto nova para substituir a do cadastro. Antes de trocar, o coletor confere que o rosto novo é o mesmo da foto atual.;;Is the device not recognizing you? Take a new photo to replace the one in your registration. Before changing, the device checks that the new face is the same as the current photo.;¿El dispositivo no lo está reconociendo? Tome una foto nueva para reemplazar la del registro. Antes del cambio, el dispositivo verifica que el rostro nuevo sea el mismo de la foto actual.;components/autocadastro/AutoCadastro.tsx
+O coletor reconhece você e registra o ponto. Não precisa digitar nada.;;The device recognizes you and records the punch. No need to type anything.;El dispositivo lo reconoce y registra la marcación. No hace falta escribir nada.;screens/Home.tsx
+O coletor voltará para a tela de vínculo e este posto ficará sem registro de ponto até um novo Tirvu TAB ser informado.;;The device will go back to the link screen and this site will have no punch recording until a new Tirvu TAB is entered.;El dispositivo volverá a la pantalla de vinculación y este puesto quedará sin registro de marcación hasta que se informe un nuevo Tirvu TAB.;screens/Home.tsx
+O fiscal entra com o usuário do TirvuAdm e cadastra a equipe inteira, um nome por vez.;;The supervisor signs in with the TirvuAdm user and registers the whole team, one name at a time.;El supervisor ingresa con el usuario de TirvuAdm y registra a todo el equipo, un nombre a la vez.;components/intro/IntroCarousel.tsx
+O horário mínimo para registro é {limite}h, conforme definido em {onde}.;;The minimum time to punch is {limite}h, as defined in {onde}.;El horario mínimo para marcar es a las {limite}h, según lo definido en {onde}.;services/PontoRegras.ts
+O login administrativo ainda não está disponível no servidor. Fale com o time da Tirvu (falta a rota Login/ValidarUsuario).;;Admin login isn't available on the server yet. Talk to the Tirvu team (the Login/ValidarUsuario route is missing).;El inicio de sesión administrativo aún no está disponible en el servidor. Hable con el equipo de Tirvu (falta la ruta Login/ValidarUsuario).;services/AdminAuth.ts
+O mais antigo é de {data} às {hora} (há {haQuanto}). Eles estão guardados e sobem sozinhos quando houver conexão com o servidor.;;The oldest is from {data} at {hora} ({haQuanto} ago). They are stored and upload by themselves when there is a connection to the server.;El más antiguo es del {data} a las {hora} (hace {haQuanto}). Están guardados y se envían solos cuando haya conexión con el servidor.;components/biometria/RelatorioRegistros.tsx
+O que aconteceu?;;What happened?;¿Qué pasó?;components/terminal/LivroOcorrencia.tsx
+O que está valendo agora;;What applies right now;Lo que vale ahora;components/biometria/PainelQuiosque.tsx
+O registro de ponto volta às {0}.;;Punch recording resumes at {0}.;El registro de marcación vuelve a las {0}.;components/home/TelaDescansoAtividade.tsx
+O registro é gravado no aparelho na hora e sincroniza sozinho quando a rede voltar.;;The record is saved on the device right away and syncs by itself when the network is back.;El registro se guarda en el dispositivo al instante y se sincroniza solo cuando vuelva la red.;components/intro/IntroCarousel.tsx
+O relógio de ponto do posto;;The site's time clock;El reloj de marcación del puesto;components/intro/IntroCarousel.tsx
+O relógio deste tablet está {quanto} adiantado. As batidas saem com a hora do aparelho: acerte a data e a hora do tablet.;;This tablet's clock is {quanto} ahead. Punches use the device's time: set the tablet's date and time.;El reloj de esta tablet está {quanto} adelantado. Las marcaciones salen con la hora del dispositivo: ajuste la fecha y la hora de la tablet.;services/RelogioServidor.ts
+O relógio deste tablet está {quanto} atrasado. As batidas saem com a hora do aparelho: acerte a data e a hora do tablet.;;This tablet's clock is {quanto} behind. Punches use the device's time: set the tablet's date and time.;El reloj de esta tablet está {quanto} atrasado. Las marcaciones salen con la hora del dispositivo: ajuste la fecha y la hora de la tablet.;services/RelogioServidor.ts
+O retorno do intervalo só pode ser registrado a partir das {limite}h, conforme o tempo mínimo de intervalo definido em {onde}.;;The return from break can only be recorded from {limite}h, according to the minimum break time defined in {onde}.;El regreso del intervalo solo puede registrarse a partir de las {limite}h, según el tiempo mínimo de intervalo definido en {onde}.;services/PontoRegras.ts
+O rosto desta captura não confere com a foto atual deste cadastro, e nada foi alterado. Se é você, toque em Refazer e tente de novo olhando reto para a câmera, com boa luz. Se continuar sem conferir, peça ao seu fiscal ou ao RH para trocar a sua foto no TirvuAdm.;;The face in this capture doesn't match this registration's current photo, and nothing was changed. If it's you, tap Redo and try again looking straight at the camera, with good light. If it still doesn't match, ask your supervisor or HR to change your photo in TirvuAdm.;El rostro de esta captura no coincide con la foto actual de este registro, y no se cambió nada. Si es usted, toque Rehacer e intente de nuevo mirando directo a la cámara, con buena luz. Si sigue sin coincidir, pida a su supervisor o a RR. HH. que cambie su foto en TirvuAdm.;components/biometria/CapturaBiometria.tsx
+O servidor não gravou esta batida.;;The server did not save this punch.;El servidor no guardó esta marcación.;services/Sync.tsx
+O tablet guarda os registros gravados por 3 dias, os não gravados por 7 e os enviados sem resposta por 8. Os que não subiram ficam até subir. Para períodos maiores, consulte o TirvuAdm.;;The tablet keeps saved records for 3 days, unsaved ones for 7 and those sent without a response for 8. The ones that didn't upload stay until they upload. For longer periods, check TirvuAdm.;La tablet guarda los registros guardados por 3 días, los no guardados por 7 y los enviados sin respuesta por 8. Los que no se enviaron quedan hasta enviarse. Para períodos mayores, consulte TirvuAdm.;components/biometria/RelatorioRegistros.tsx
+O tablet volta a ter a tela inicial do Android, a tela deixa de apagar sozinha e, com bloqueio total, qualquer pessoa passa a conseguir sair do TirvuTab.;;The tablet gets the Android home screen back, the screen stops turning off by itself and, with full lock, anyone can leave TirvuTab.;La tablet vuelve a tener la pantalla de inicio de Android, la pantalla deja de apagarse sola y, con bloqueo total, cualquier persona puede salir de TirvuTab.;components/biometria/PainelQuiosque.tsx
+"O tempo limite da tela do Android está em ""nunca"": a tela fica sempre acesa. Ajuste em Configurações → Tela.";;"The Android screen timeout is set to ""never"": the screen stays always on. Adjust it in Settings → Display.";"El tiempo límite de la pantalla de Android está en ""nunca"": la pantalla queda siempre encendida. Ajústelo en Ajustes → Pantalla.";components/biometria/PainelQuiosque.tsx
+O vídeo não chegou inteiro. Grave de novo.;;The video didn't arrive complete. Record again.;El video no llegó completo. Grábelo de nuevo.;components/terminal/CameraCarimbo.tsx
+"O vínculo com este coletor foi criado e a foto que ela já tinha passa a valer aqui em instantes — a foto tirada agora foi descartada pelo servidor. Não é preciso cadastrar de novo.
+
+Se a foto antiga é que não reconhece, a troca é feita pelo TirvuAdm.";;"The link with this device was created and the photo this person already had starts working here in moments — the photo taken now was discarded by the server. No need to register again.
+
+If it's the old photo that doesn't recognize, the change is made in TirvuAdm.";"Se creó la vinculación con este dispositivo y la foto que esta persona ya tenía pasa a valer aquí en instantes — el servidor descartó la foto tomada ahora. No hace falta registrar de nuevo.
+
+Si es la foto antigua la que no reconoce, el cambio se hace en TirvuAdm.";components/biometria/BiometriaOffcanvas.tsx
+Obrigado, {v}.;;Thank you, {v}.;Gracias, {v}.;components/terminal/ChecklistTerminal.tsx
+Ocorreu um erro inesperado. Você pode tentar novamente. Seus pontos pendentes continuam salvos e serão sincronizados.;;An unexpected error occurred. You can try again. Your pending punches remain saved and will be synced.;Ocurrió un error inesperado. Puede intentar de nuevo. Sus marcaciones pendientes siguen guardadas y se sincronizarán.;components/ErrorBoundary.tsx
+Ocorrência;;Incident;Incidencia;components/terminal/BotoesTerminal.tsx
+Ocorrência registrada;;Incident recorded;Incidencia registrada;components/terminal/LivroOcorrencia.tsx
+Olhe direto para a câmera;;Look straight at the camera;Mire directo a la cámara;screens/Reconhecimento.tsx
+Olhe para a câmera;;Look at the camera;Mire a la cámara;screens/Home.tsx
+Olhe para a câmera para a foto do registro.;;Look at the camera for the record photo.;Mire a la cámara para la foto del registro.;components/reconhecimento/PontoPorCpf.tsx
+Olhe reto para a câmera, sem inclinar a cabeça;;Look straight at the camera, without tilting your head;Mire de frente a la cámara, sin inclinar la cabeza;components/biometria/CapturaBiometria.tsx
+Olhe reto para a câmera, sem virar nem inclinar a cabeça.;;Look straight at the camera, without turning or tilting your head.;Mire derecho a la cámara, sin girar ni inclinar la cabeza.;components/biometria/CapturaBiometria.tsx
+Olhos fechados;;Eyes closed;Ojos cerrados;components/biometria/CapturaBiometria.tsx
+Opções do coletor;;Device options;Opciones del dispositivo;components/home/MenuHome.tsx
+Os pontos do dia são registrados em ordem.;;The day's punches are recorded in order.;Las marcaciones del día se registran en orden.;components/reconhecimento/PerguntaSentido.tsx
+Outro Tirvu ID;;Another Tirvu ID;Otro Tirvu ID;components/biometria/RelatorioRegistros.tsx
+Ouvir áudio;;Play audio;Escuchar audio;components/terminal/GravadorAudio.tsx
+PICO DO DIA;;PEAK OF THE DAY;PICO DEL DÍA;components/home/MovimentoDoPosto.tsx
+Para trocar a foto aqui, o coletor confere que o rosto novo é o mesmo da foto atual do cadastro — e este coletor não tem uma foto sua conferida para comparar. Nada foi alterado. Peça ao seu fiscal ou ao RH para trocar a sua foto no TirvuAdm.;;To change the photo here, the device checks that the new face is the same as the current registration photo — and this device has no verified photo of you to compare. Nothing was changed. Ask your supervisor or HR to change your photo in TirvuAdm.;Para cambiar la foto aquí, el dispositivo verifica que el rostro nuevo sea el mismo de la foto actual del registro — y este dispositivo no tiene una foto suya verificada para comparar. No se cambió nada. Pida a su supervisor o a RR. HH. que cambie su foto en TirvuAdm.;components/autocadastro/AutoCadastro.tsx
+Parar;;Stop;Detener;components/terminal/GravadorAudio.tsx
+Parar gravação;;Stop recording;Detener grabación;"components/terminal/CameraCarimbo.tsx; components/terminal/GravadorAudio.tsx"
+Pausar áudio;;Pause audio;Pausar audio;components/terminal/GravadorAudio.tsx
+Permitir câmera;;Allow camera;Permitir cámara;components/onboarding/LeitorQrVinculo.tsx
+Pode seguir — o registro já está no aparelho.;;You can go on — the record is already on the device.;Puede seguir — el registro ya está en el dispositivo.;components/home/MovimentoDoPosto.tsx
+Ponto não registrado;;Punch not recorded;Marcación no registrada;services/PontoRegras.ts
+Ponto pelo rosto, sem senha;;Punch by face, no password;Marcación por rostro, sin contraseña;components/intro/IntroCarousel.tsx
+Ponto registrado em {0} às {1};;Punch recorded on {0} at {1};Marcación registrada el {0} a las {1};screens/Reconhecimento.tsx
+Ponto registrado em {data} às {hora}{v};;Punch recorded on {data} at {hora}{v};Marcación registrada el {data} a las {hora}{v};components/reconhecimento/SemReconhecimento.tsx
+Ponto registrado às {0};;Punch recorded at {0};Marcación registrada a las {0};components/home/MovimentoDoPosto.tsx
+Posicione o rosto e aguarde;;Position your face and wait;Posicione el rostro y espere;components/biometria/CapturaBiometria.tsx
+Posicione o rosto no círculo;;Place your face in the circle;Coloque el rostro en el círculo;components/biometria/CapturaBiometria.tsx
+Posicione seu rosto no círculo;;Position your face in the circle;Posicione su rostro en el círculo;screens/Reconhecimento.tsx
+Possível cadastro trocado;;Possible swapped registration;Posible registro cambiado;components/biometria/BiometriaOffcanvas.tsx
+Posto sem biometrias;;Site without biometrics;Puesto sin biometrías;services/FaceMatcher.ts
+Posto {toUpperCase};;Site {toUpperCase};Puesto {toUpperCase};components/home/MenuHome.tsx
+Postos de serviço que este coletor atende;;Service sites this device serves;Puestos de servicio que este dispositivo atiende;screens/Home.tsx
+Postos do coletor não carregados;;Device sites not loaded;Puestos del dispositivo no cargados;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Postos permitidos;;Allowed sites;Puestos permitidos;"components/home/PostosPermitidos.tsx; screens/Home.tsx"
+Precisamos de algumas permissões;;We need a few permissions;Necesitamos algunos permisos;screens/Permissions.tsx
+Preparando a conferência...;;Preparing the check...;Preparando la verificación...;components/autocadastro/AutoCadastro.tsx
+Preparando a câmera...;;Preparing the camera...;Preparando la cámara...;components/biometria/CapturaBiometria.tsx
+Preparando biometrias deste coletor ({0}%);;Preparing this device's biometrics ({0}%);Preparando las biometrías de este dispositivo ({0}%);screens/Home.tsx
+Preparando {0} de {1} biometrias...;;Preparing {0} of {1} biometrics...;Preparando {0} de {1} biometrías...;screens/Home.tsx
+Preparar para o bloqueio total;;Prepare for full lock;Preparar para el bloqueo total;components/biometria/PainelQuiosque.tsx
+Processando...;;Processing...;Procesando...;screens/Permissions.tsx
+Procure um lugar com luz mais uniforme;;Find a place with more even light;Busque un lugar con luz más uniforme;components/biometria/CapturaBiometria.tsx
+Procure um lugar mais iluminado;;Find a brighter place;Busque un lugar más iluminado;screens/Reconhecimento.tsx
+Pulado;;Skipped;Omitido;components/reconhecimento/PerguntaSentido.tsx
+QR lido;;QR read;QR leído;components/onboarding/LeitorQrVinculo.tsx
+Qual ponto você está registrando?;;Which punch are you recording?;¿Qué marcación está registrando?;components/reconhecimento/PerguntaSentido.tsx
+Qual é o seu cadastro?;;Which is your registration?;¿Cuál es su registro?;components/autocadastro/AutoCadastro.tsx
+Quem está registrando;;Who is recording;Quién está registrando;components/terminal/LivroOcorrencia.tsx
+Quem está registrando?;;Who is recording?;¿Quién está registrando?;components/terminal/LivroOcorrencia.tsx
+REGISTRAR;;RECORD;REGISTRAR;components/reconhecimento/PerguntaSentido.tsx
+REGISTRO DE PONTO;;PUNCH RECORDING;REGISTRO DE MARCACIÓN;screens/Home.tsx
+RETORNO PAUSA;;BREAK END;FIN DE PAUSA;components/reconhecimento/PerguntaSentido.tsx
+Recalculando biometrias do coletor...;;Recalculating the device's biometrics...;Recalculando las biometrías del dispositivo...;components/autocadastro/AutoCadastro.tsx
+Recalculando biometrias...;;Recalculating biometrics...;Recalculando biometrías...;components/biometria/BiometriaOffcanvas.tsx
+Recalcular todas as biometrias deste posto;;Recalculate all biometrics of this site;Recalcular todas las biometrías de este puesto;components/biometria/BiometriaOffcanvas.tsx
+Recomeçando: mantenha o mesmo rosto no quadro;;Starting over: keep the same face in the frame;Empezando de nuevo: mantenga el mismo rostro en el cuadro;components/biometria/CapturaBiometria.tsx
+Reconhecido. Build de teste — nenhum ponto foi registrado.;;Recognized. Test build — no punch was recorded.;Reconocido. Build de prueba — no se registró ninguna marcación.;screens/Reconhecimento.tsx
+Reconhecimento indisponível;;Recognition unavailable;Reconocimiento no disponible;components/reconhecimento/SemReconhecimento.tsx
+Reconhecimento indisponível neste app;;Recognition unavailable in this app;Reconocimiento no disponible en esta app;screens/Home.tsx
+Recusado pelo servidor.;;Rejected by the server.;Rechazado por el servidor.;services/Terminal.ts
+Refazer;;Redo;Rehacer;"components/biometria/CapturaBiometria.tsx; components/terminal/ChecklistTerminal.tsx"
+Registrado;;Recorded;Registrado;components/reconhecimento/PerguntaSentido.tsx
+Registrando;;Recording;Registrando;screens/Reconhecimento.tsx
+Registrando como {nome}. Toque para trocar.;;Recording as {nome}. Tap to change.;Registrando como {nome}. Toque para cambiar.;components/terminal/LivroOcorrencia.tsx
+Registrando o ponto...;;Recording the punch...;Registrando la marcación...;components/reconhecimento/SemReconhecimento.tsx
+Registrando seu ponto. Pode abaixar o rosto.;;Recording your punch. You can lower your face.;Registrando su marcación. Puede bajar el rostro.;screens/Reconhecimento.tsx
+Registrando...;;Recording...;Registrando...;components/reconhecimento/PerguntaSentido.tsx
+Registrar mais pontos;;Record more punches;Registrar más marcaciones;components/reconhecimento/PerguntaSentido.tsx
+Registrar mais pontos?;;Record more punches?;¿Registrar más marcaciones?;components/reconhecimento/PerguntaSentido.tsx
+Registrar ocorrência;;Record incident;Registrar incidencia;"components/terminal/BotoesTerminal.tsx; components/terminal/LivroOcorrencia.tsx; screens/Home.tsx"
+Registrar ponto;;Record punch;Registrar marcación;"components/autocadastro/AutoCadastro.tsx; screens/Home.tsx"
+Registrar ponto com CPF;;Record punch with CPF;Registrar marcación con CPF;components/reconhecimento/PontoPorCpf.tsx
+Registre a entrada extra primeiro;;Record the extra clock-in first;Registre la entrada extra primero;components/reconhecimento/PerguntaSentido.tsx
+Registre a entrada primeiro;;Record the clock-in first;Registre la entrada primero;components/reconhecimento/PerguntaSentido.tsx
+Registre a saída do intervalo primeiro;;Record the break start first;Registre el inicio de pausa primero;components/reconhecimento/PerguntaSentido.tsx
+Registre a saída extra primeiro;;Record the extra clock-out first;Registre la salida extra primero;components/reconhecimento/PerguntaSentido.tsx
+Registre a saída primeiro;;Record the clock-out first;Registre la salida primero;components/reconhecimento/PerguntaSentido.tsx
+Registre o retorno do intervalo primeiro;;Record the break end first;Registre el fin de pausa primero;components/reconhecimento/PerguntaSentido.tsx
+Registro bloqueado por lançamento operacional ({motivo}).;;Punch blocked by an operational entry ({motivo}).;Marcación bloqueada por registro operacional ({motivo}).;services/PontoRegras.ts
+Registro pulado;;Skipped record;Registro omitido;components/reconhecimento/PerguntaSentido.tsx
+Registros de ponto;;Punch records;Registros de marcación;components/biometria/RelatorioRegistros.tsx
+Registros de ponto do tablet;;Tablet punch records;Registros de marcación de la tablet;components/biometria/BiometriaOffcanvas.tsx
+Remover;;Remove;Quitar;"components/biometria/BiometriaOffcanvas.tsx; components/terminal/ChecklistTerminal.tsx"
+Remover dos coletores deste local?;;Remove from this location's devices?;¿Eliminar de los dispositivos de este lugar?;components/biometria/BiometriaOffcanvas.tsx
+Responda as perguntas marcadas em vermelho.;;Answer the questions marked in red.;Responda las preguntas marcadas en rojo.;components/terminal/ChecklistTerminal.tsx
+Resposta obrigatória;;Required answer;Respuesta obligatoria;services/ChecklistTerminalForm.ts
+Retorno do intervalo registrado em {0} às {1};;Break end recorded on {0} at {1};Fin de pausa registrado el {0} a las {1};screens/Reconhecimento.tsx
+Retorno pausa;;Break end;Fin de pausa;services/PontoRegras.ts
+Revisar;;Review;Revisar;components/biometria/CapturaBiometria.tsx
+Rosto inclinado;;Tilted face;Rostro inclinado;components/biometria/CapturaBiometria.tsx
+Rosto muito distante;;Face too far away;Rostro muy lejos;components/biometria/CapturaBiometria.tsx
+Rosto parcialmente encoberto;;Face partially covered;Rostro parcialmente cubierto;components/biometria/CapturaBiometria.tsx
+SAÍDA;;CLOCK OUT;SALIDA;components/reconhecimento/PerguntaSentido.tsx
+SAÍDA EXTRA;;EXTRA CLOCK OUT;SALIDA EXTRA;components/reconhecimento/PerguntaSentido.tsx
+SAÍDA EXTRA {n};;EXTRA CLOCK OUT {n};SALIDA EXTRA {n};components/reconhecimento/PerguntaSentido.tsx
+SAÍDA PAUSA;;BREAK START;INICIO DE PAUSA;components/reconhecimento/PerguntaSentido.tsx
+SEU TIRVU ID;;YOUR TIRVU ID;SU TIRVU ID;screens/Onboarding.tsx
+SOS;;SOS;SOS;components/terminal/BotoesTerminal.tsx
+Salvar biometria;;Save biometrics;Guardar biometría;components/biometria/CapturaBiometria.tsx
+Salvo no aparelho, será enviado quando houver internet;;Saved on the device, will be sent when there is internet;Guardado en el dispositivo, se enviará cuando haya internet;screens/Reconhecimento.tsx
+Saída;;Clock out;Salida;services/PontoRegras.ts
+Saída do intervalo registrada em {0} às {1};;Break start recorded on {0} at {1};Inicio de pausa registrado el {0} a las {1};screens/Reconhecimento.tsx
+Saída extra registrada em {0} às {1};;Extra clock-out recorded on {0} at {1};Salida extra registrada el {0} a las {1};screens/Reconhecimento.tsx
+Saída pausa;;Break start;Inicio de pausa;services/PontoRegras.ts
+Saída registrada em {0} às {1};;Clock-out recorded on {0} at {1};Salida registrada el {0} a las {1};screens/Reconhecimento.tsx
+Saída {n};;Clock out {n};Salida {n};"services/PontoRegras.ts (rotuloDoTipo, tipo extra; via TM)"
+Saíram do tablet e o servidor recebeu, mas ainda não confirmou se gravou. O normal é alguns segundos: se não mudar, avise o suporte.;;They left the tablet and the server received them, but hasn't confirmed saving yet. It normally takes a few seconds: if it doesn't change, tell support.;Salieron de la tablet y el servidor los recibió, pero aún no confirmó si los guardó. Lo normal es unos segundos: si no cambia, avise a soporte.;components/biometria/RelatorioRegistros.tsx
+Se você ainda não tem biometria neste coletor, toque em Cadastrar e informe o seu CPF.;;If you don't have biometrics on this device yet, tap Register and enter your CPF.;Si aún no tiene biometría en este dispositivo, toque Registrar e informe su CPF.;screens/Reconhecimento.tsx
+Segure assim...;;Hold it like this...;Manténgase así...;components/biometria/CapturaBiometria.tsx
+Segure firme por um instante;;Hold steady for a moment;Sostenga firme un instante;components/biometria/CapturaBiometria.tsx
+"Segure para
+acesso restrito";;"Hold for
+restricted access";"Mantenga para
+acceso restringido";components/home/TelaDescansoAtividade.tsx
+Segure por 2 segundos;;Hold for 2 seconds;Mantenga 2 segundos;components/terminal/BotoesTerminal.tsx
+Selecione a pessoa;;Select the person;Seleccione a la persona;components/biometria/CapturaBiometria.tsx
+Sem barra de notificações, recentes nem saída do app. Exige preparar o tablet uma vez (veja abaixo).;;No notification bar, recents or app exit. Requires preparing the tablet once (see below).;Sin barra de notificaciones, recientes ni salida de la app. Exige preparar la tablet una vez (vea abajo).;components/biometria/PainelQuiosque.tsx
+Sem biometria;;Without biometrics;Sin biometría;components/biometria/BiometriaOffcanvas.tsx
+Sem conexão agora: ficou guardada no coletor e será enviada assim que a internet voltar.;;No connection right now: it was stored on the device and will be sent as soon as the internet is back.;Sin conexión ahora: quedó guardada en el dispositivo y se enviará en cuanto vuelva internet.;components/terminal/LivroOcorrencia.tsx
+Sem conexão agora: ficou guardado no coletor e será enviado assim que a internet voltar.;;No connection right now: it was stored on the device and will be sent as soon as the internet is back.;Sin conexión ahora: quedó guardado en el dispositivo y se enviará en cuanto vuelva internet.;components/terminal/ChecklistTerminal.tsx
+Sem conexão com o servidor;;No connection to the server;Sin conexión con el servidor;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Sem conexão com o servidor, e este coletor ainda não tem as biometrias do posto carregadas para conferir o seu cadastro. Nada foi gravado: o cadastro volta a funcionar quando a internet voltar.;;No connection to the server, and this device doesn't have the site's biometrics loaded yet to check your registration. Nothing was saved: registration works again when the internet is back.;Sin conexión con el servidor, y este dispositivo aún no tiene cargadas las biometrías del puesto para verificar su registro. No se guardó nada: el registro vuelve a funcionar cuando vuelva internet.;services/FaceGaleria.ts
+Sem conexão com o servidor, e não foi possível guardar a foto neste aparelho. Tente de novo.;;No connection to the server, and the photo could not be stored on this device. Try again.;Sin conexión con el servidor, y no fue posible guardar la foto en este dispositivo. Intente de nuevo.;services/FaceGaleria.ts
+Sem data;;No date;Sin fecha;components/biometria/RelatorioRegistros.tsx
+Sem internet, o coletor confere o CPF pela lista dos postos que atende, baixada na última conexão, e este CPF não está nela. Tente de novo quando a internet voltar ou procure o seu fiscal imediato.;;Without internet, the device checks the CPF against the list of the sites it serves, downloaded at the last connection, and this CPF is not on it. Try again when the internet is back or contact your immediate supervisor.;Sin internet, el dispositivo verifica el CPF con la lista de los puestos que atiende, descargada en la última conexión, y este CPF no está en ella. Intente de nuevo cuando vuelva internet o busque a su supervisor inmediato.;components/reconhecimento/PontoPorCpf.tsx
+Sem internet, o coletor confere o CPF pela lista dos postos que atende, baixada na última conexão. Este CPF não está nela: pode não ser da empresa, ser de outro posto ou ter sido cadastrado depois. Tente de novo quando a internet voltar ou procure o seu fiscal imediato.;;Without internet, the device checks the CPF against the list of the sites it serves, downloaded at the last connection. This CPF is not on it: it may not belong to the company, may be from another site or may have been registered later. Try again when the internet is back or contact your immediate supervisor.;Sin internet, el dispositivo verifica el CPF con la lista de los puestos que atiende, descargada en la última conexión. Este CPF no está en ella: puede no ser de la empresa, ser de otro puesto o haber sido registrado después. Intente de nuevo cuando vuelva internet o busque a su supervisor inmediato.;components/autocadastro/AutoCadastro.tsx
+Sem internet? Continua batendo;;No internet? Punching continues;¿Sin internet? Sigue marcando;components/intro/IntroCarousel.tsx
+Sem localização: as batidas estão saindo sem coordenada. Verifique a permissão e o GPS do tablet.;;No location: punches are going out without coordinates. Check the tablet's permission and GPS.;Sin ubicación: las marcaciones están saliendo sin coordenadas. Verifique el permiso y el GPS de la tablet.;screens/Home.tsx
+Sem módulos nativos · modo depuração ({n} no cadastro);;No native modules · debug mode ({n} registered);Sin módulos nativos · modo depuración ({n} en el registro);screens/Home.tsx
+Sem permissão de câmera. Libere o acesso nas configurações do aparelho para ler o QR — ou informe os códigos manualmente.;;No camera permission. Allow access in the device settings to read the QR — or enter the codes manually.;Sin permiso de cámara. Habilite el acceso en los ajustes del dispositivo para leer el QR — o informe los códigos manualmente.;components/onboarding/LeitorQrVinculo.tsx
+Sem permissão para usar a câmera.;;No permission to use the camera.;Sin permiso para usar la cámara.;components/terminal/CameraCarimbo.tsx
+Sem permissão para usar o microfone.;;No permission to use the microphone.;Sin permiso para usar el micrófono.;components/terminal/ChecklistTerminal.tsx
+Sem resposta em {restante} s, o ponto é registrado assim mesmo.;;With no response in {restante} s, the punch is recorded anyway.;Sin respuesta en {restante} s, la marcación se registra de todos modos.;components/reconhecimento/PerguntaSentido.tsx
+Senha;;Password;Contraseña;components/biometria/BiometriaOffcanvas.tsx
+Seu cadastro está marcado para não registrar ponto neste sistema. Se isso não estiver certo, procure o seu fiscal ou o RH.;;Your registration is marked not to record punches in this system. If this is not right, contact your supervisor or HR.;Su registro está marcado para no registrar marcaciones en este sistema. Si esto no es correcto, busque a su supervisor o a RR. HH.;"screens/Reconhecimento.tsx; services/PontoRegras.ts"
+Sua biometria já está cadastrada e vale em todos os coletores. Este aparelho já foi liberado para você.;;Your biometrics are already registered and work on all devices. This device has already been released for you.;Su biometría ya está registrada y vale en todos los dispositivos. Este dispositivo ya fue liberado para usted.;components/autocadastro/AutoCadastro.tsx
+Sua foto ainda está sendo preparada;;Your photo is still being prepared;Su foto aún se está preparando;components/autocadastro/AutoCadastro.tsx
+Sua foto foi substituída em todos os coletores. Toque em {0} e confira se o reconhecimento melhorou.;;Your photo was replaced on all devices. Tap {0} and check whether recognition improved.;Su foto fue reemplazada en todos los dispositivos. Toque {0} y verifique si el reconocimiento mejoró.;components/autocadastro/AutoCadastro.tsx
+Só quem está lotado em um destes postos consegue se cadastrar neste coletor. Para incluir ou remover postos, use o TirvuAdm em Dispositivos → Editar Locais e Apelido.;;Only those assigned to one of these sites can register on this device. To add or remove sites, use TirvuAdm under Devices → Edit Locations and Nickname.;Solo quien está asignado a uno de estos puestos puede registrarse en este dispositivo. Para incluir o quitar puestos, use TirvuAdm en Dispositivos → Editar Lugares y Apodo.;components/home/PostosPermitidos.tsx
+TIRVUTAB;;TIRVUTAB;TIRVUTAB;screens/Home.tsx
+Tablet preparado. Entra junto com o modo quiosque.;;Tablet prepared. Starts together with kiosk mode.;Tablet preparada. Entra junto con el modo quiosco.;components/biometria/PainelQuiosque.tsx
+Também vale em {0}, sem precisar se cadastrar de novo neles.;;Also works at {0}, with no need to register again there.;También vale en {0}, sin necesidad de registrarse de nuevo en ellos.;components/autocadastro/AutoCadastro.tsx
+Tela apaga sem uso e acende com um toque;;Screen turns off when idle and lights up with a touch;La pantalla se apaga sin uso y se enciende con un toque;components/biometria/PainelQuiosque.tsx
+Tela principal do tablet;;Tablet main screen;Pantalla principal de la tablet;components/biometria/PainelQuiosque.tsx
+Telefone incompleto;;Incomplete phone number;Teléfono incompleto;services/ChecklistTerminalForm.ts
+Tempo de conexão esgotado;;Connection timed out;Tiempo de conexión agotado;services/Api.tsx
+Tempo de envio esgotado;;Upload timed out;Tiempo de envío agotado;services/Api.tsx
+Tentar de novo;;Try again;Intentar de nuevo;components/terminal/CameraCarimbo.tsx
+Tentar novamente;;Try again;Intentar nuevamente;"components/ErrorBoundary.tsx; screens/Reconhecimento.tsx"
+Tentativa {0} de {1};;Attempt {0} of {1};Intento {0} de {1};components/reconhecimento/PontoPorCpf.tsx
+Tente novamente em instantes.;;Please try again in a moment.;Inténtelo de nuevo en unos instantes.;screens/Reconhecimento.tsx
+Tente novamente.;;Try again.;Inténtelo de nuevo.;components/biometria/CapturaBiometria.tsx
+Tente novamente. Se persistir, reinicie o coletor.;;Try again. If it persists, restart the device.;Intente nuevamente. Si persiste, reinicie el dispositivo.;screens/Reconhecimento.tsx
+Tirar foto;;Take photo;Tomar foto;"components/terminal/CameraCarimbo.tsx; components/terminal/ChecklistTerminal.tsx"
+Tire boné, óculos escuros ou máscara;;Remove cap, sunglasses or mask;Quítese la gorra, los lentes oscuros o la mascarilla;components/biometria/CapturaBiometria.tsx
+Tire o boné, os óculos escuros ou a máscara;;Take off the cap, sunglasses or mask;Quítese la gorra, los lentes oscuros o la mascarilla;screens/Reconhecimento.tsx
+Tirvu ID;;Tirvu ID;Tirvu ID;components/onboarding/LeitorQrVinculo.tsx
+Tirvu ID do QR inválido;;Invalid Tirvu ID in the QR;Tirvu ID del QR inválido;screens/Onboarding.tsx
+Tirvu ID inválido;;Invalid Tirvu ID;Tirvu ID inválido;"contexts/TabAuthContext.tsx; screens/Onboarding.tsx"
+Tirvu ID validado;;Tirvu ID validated;Tirvu ID validado;screens/Onboarding.tsx
+Tirvu TAB;;Tirvu TAB;Tirvu TAB;"components/home/PostosPermitidos.tsx; components/onboarding/LeitorQrVinculo.tsx"
+Tirvu TAB do QR inválido;;Invalid Tirvu TAB in the QR;Tirvu TAB del QR inválido;screens/Onboarding.tsx
+Tirvu TAB inválido;;Invalid Tirvu TAB;Tirvu TAB inválido;"contexts/TabAuthContext.tsx; screens/Onboarding.tsx"
+Tirvu TAB já está em uso;;Tirvu TAB already in use;Tirvu TAB ya está en uso;screens/Onboarding.tsx
+Todas as capturas pegaram os olhos fechados. Olhe para a câmera e tente de novo.;;Every capture caught your eyes closed. Look at the camera and try again.;Todas las capturas tomaron los ojos cerrados. Mire a la cámara e intente de nuevo.;components/biometria/CapturaBiometria.tsx
+Todos;;All;Todos;"components/biometria/BiometriaOffcanvas.tsx; components/biometria/RelatorioRegistros.tsx"
+Todos os registros guardados aqui já saíram do tablet.;;All records stored here have already left the tablet.;Todos los registros guardados aquí ya salieron de la tablet.;components/biometria/RelatorioRegistros.tsx
+Toque em;;Tap;Toque en;components/terminal/LivroOcorrencia.tsx
+Toque em 'Registrar ponto' na tela inicial. Se o coletor não estiver reconhecendo você, atualize a sua foto abaixo: o coletor confere que o rosto novo é o mesmo da foto atual antes de trocar.;;Tap 'Record punch' on the home screen. If the device isn't recognizing you, update your photo below: the device checks that the new face is the same as the current photo before changing.;Toque 'Registrar marcación' en la pantalla de inicio. Si el dispositivo no lo está reconociendo, actualice su foto abajo: el dispositivo verifica que el rostro nuevo sea el mismo de la foto actual antes del cambio.;components/autocadastro/AutoCadastro.tsx
+Toque no botão para tirar a foto;;Tap the button to take the photo;Toque el botón para tomar la foto;components/terminal/CameraCarimbo.tsx
+Toque no seu nome. A lista mostra quem bateu ponto neste coletor nas últimas 24 horas.;;Tap your name. The list shows who punched on this device in the last 24 hours.;Toque su nombre. La lista muestra quién marcó en este dispositivo en las últimas 24 horas.;components/terminal/LivroOcorrencia.tsx
+Toque para gravar (até {LIMITE_VIDEO_SEGUNDOS} s);;Tap to record (up to {LIMITE_VIDEO_SEGUNDOS} s);Toque para grabar (hasta {LIMITE_VIDEO_SEGUNDOS} s);components/terminal/CameraCarimbo.tsx
+Toque para parar · para sozinho em {restante} s;;Tap to stop · stops by itself in {restante} s;Toque para detener · se detiene solo en {restante} s;components/terminal/CameraCarimbo.tsx
+Toque para responder;;Tap to answer;Toque para responder;components/terminal/ChecklistTerminal.tsx
+Troca de foto pelo TirvuAdm;;Photo change through TirvuAdm;Cambio de foto por TirvuAdm;"components/autocadastro/AutoCadastro.tsx; components/biometria/CapturaBiometria.tsx"
+Trocar;;Change;Cambiar;components/terminal/LivroOcorrencia.tsx
+Tudo enviado ao servidor;;Everything sent to the server;Todo enviado al servidor;components/biometria/RelatorioRegistros.tsx
+Tudo saiu do tablet · {aguardando} aguardando o servidor;;Everything left the tablet · {aguardando} waiting for the server;Todo salió de la tablet · {aguardando} esperando al servidor;components/biometria/RelatorioRegistros.tsx
+Uma vez por tablet, com um computador: remova as contas do Android (Configurações → Contas), ative a depuração USB e rode o comando abaixo. Depois as contas podem voltar. Passo a passo em docs/modo-quiosque.md.;;Once per tablet, with a computer: remove the Android accounts (Settings → Accounts), enable USB debugging and run the command below. Afterwards the accounts can come back. Step by step in docs/modo-quiosque.md.;Una vez por tablet, con una computadora: quite las cuentas de Android (Ajustes → Cuentas), active la depuración USB y ejecute el comando de abajo. Después las cuentas pueden volver. Paso a paso en docs/modo-quiosque.md.;components/biometria/PainelQuiosque.tsx
+Usuário ou senha inválidos.;;Invalid username or password.;Usuario o contraseña no válidos.;services/AdminAuth.ts
+Validando...;;Validating...;Validando...;screens/Onboarding.tsx
+Validar;;Validate;Validar;screens/Onboarding.tsx
+Valide o Tirvu ID primeiro;;Validate the Tirvu ID first;Valide el Tirvu ID primero;contexts/TabAuthContext.tsx
+Vamos conferir o seu cadastro e tirar uma foto.;;We'll check your registration and take a photo.;Vamos a verificar su registro y tomar una foto.;components/reconhecimento/PontoPorCpf.tsx
+Versão desatualizada;;Outdated version;Versión desactualizada;components/AtualizarAppModal.tsx
+Versão do app;;App version;Versión de la app;screens/Onboarding.tsx
+Versão {nativeApplicationVersion};;Version {nativeApplicationVersion};Versión {nativeApplicationVersion};screens/Onboarding.tsx
+Versão {nativeApplicationVersion} · build {nativeBuildVersion};;Version {nativeApplicationVersion} · build {nativeBuildVersion};Versión {nativeApplicationVersion} · build {nativeBuildVersion};screens/Onboarding.tsx
+Vincular via QR Code;;Link via QR Code;Vincular vía código QR;"components/onboarding/LeitorQrVinculo.tsx; screens/Onboarding.tsx"
+Virar a câmera;;Flip the camera;Girar la cámara;components/terminal/CameraCarimbo.tsx
+Você;;You;Usted;"components/autocadastro/AutoCadastro.tsx; components/reconhecimento/PontoPorCpf.tsx"
+Você está entrando ou saindo?;;Are you clocking in or out?;¿Está entrando o saliendo?;components/reconhecimento/PerguntaSentido.tsx
+Você está pulando um registro;;You are skipping a record;Está omitiendo un registro;components/reconhecimento/PerguntaSentido.tsx
+Você já está cadastrado neste coletor;;You are already registered on this device;Usted ya está registrado en este dispositivo;components/autocadastro/AutoCadastro.tsx
+Você já pode tocar em {0} neste coletor. Estamos sem conexão agora: a sua biometria ficou guardada aqui e é enviada ao servidor sozinha quando a internet voltar — e aí passa a valer também nos outros coletores do seu posto.;;You can now tap {0} on this device. We're offline right now: your biometrics were stored here and are sent to the server by themselves when the internet is back — and then they also work on the other devices of your site.;Ya puede tocar {0} en este dispositivo. Estamos sin conexión ahora: su biometría quedó guardada aquí y se envía sola al servidor cuando vuelva internet — y entonces también vale en los otros dispositivos de su puesto.;components/autocadastro/AutoCadastro.tsx
+Você já registrou um ponto posterior, então não é mais possível bater este registro anterior. Para corrigir, acesse Histórico e Justificativas no app Tirvu+ e solicite o ajuste do ponto pulado.;;You already recorded a later punch, so this earlier record can no longer be punched. To fix it, open History and Justifications in the Tirvu+ app and request an adjustment for the skipped punch.;Ya registró una marcación posterior, así que ya no es posible marcar este registro anterior. Para corregirlo, acceda a Historial y Justificaciones en la app Tirvu+ y solicite el ajuste de la marcación omitida.;components/reconhecimento/PerguntaSentido.tsx
+Você já tem biometria;;You already have biometrics;Usted ya tiene biometría;components/autocadastro/AutoCadastro.tsx
+Você já tem foto cadastrada, mas este coletor ainda não terminou de prepará-la para o reconhecimento. Sem internet não dá para conferir que é você. Tente de novo quando a conexão voltar.;;You already have a registered photo, but this device hasn't finished preparing it for recognition. Without internet we can't confirm it's you. Try again when the connection is back.;Usted ya tiene foto registrada, pero este dispositivo aún no terminó de prepararla para el reconocimiento. Sin internet no se puede verificar que es usted. Intente de nuevo cuando vuelva la conexión.;components/autocadastro/AutoCadastro.tsx
+Você já tem foto cadastrada, mas este coletor ainda não terminou de prepará-la. Sem internet não dá para conferir que é você, e nada foi gravado. Tente de novo quando a conexão voltar.;;You already have a registered photo, but this device hasn't finished preparing it. Without internet we can't confirm it's you, and nothing was saved. Try again when the connection is back.;Usted ya tiene foto registrada, pero este dispositivo aún no terminó de prepararla. Sin internet no se puede verificar que es usted, y no se guardó nada. Intente de nuevo cuando vuelva la conexión.;services/FaceGaleria.ts
+Você já tinha biometria cadastrada, então aproveitamos a que já existe — nenhuma foto nova foi guardada. Este coletor já reconhece você: toque em {0} na tela inicial.;;You already had registered biometrics, so we used the existing one — no new photo was saved. This device already recognizes you: tap {0} on the home screen.;Usted ya tenía biometría registrada, así que aprovechamos la que ya existe — no se guardó ninguna foto nueva. Este dispositivo ya lo reconoce: toque {0} en la pantalla de inicio.;components/autocadastro/AutoCadastro.tsx
+Você pode liberar até 4 registros a mais por dia, de 2 em 2.;;You can unlock up to 4 extra records per day, 2 at a time.;Puede habilitar hasta 4 registros más por día, de 2 en 2.;components/reconhecimento/PerguntaSentido.tsx
+Volta às {0};;Back at {0};Vuelve a las {0};components/home/TelaDescansoAtividade.tsx
+Voltar;;Back;Volver;"screens/Onboarding.tsx; screens/Reconhecimento.tsx"
+VÍNCULO DO COLETOR;;DEVICE LINK;VINCULACIÓN DEL DISPOSITIVO;screens/Onboarding.tsx
+Vão aparecer mais 2 registros (entrada e saída) somente para o dia {data}.;;2 more records (in and out) will appear only for {data}.;Aparecerán 2 registros más (entrada y salida) solo para el día {data}.;components/reconhecimento/PerguntaSentido.tsx
+abril;;April;abril;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+adb shell dpm set-device-owner {0}/{1};;adb shell dpm set-device-owner {0}/{1};adb shell dpm set-device-owner {0}/{1};components/biometria/PainelQuiosque.tsx
+agora;;now;ahora;components/biometria/RelatorioRegistros.tsx
+agosto;;August;agosto;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+ainda não houve tentativa desde que o app abriu.;;no attempt yet since the app opened.;aún no hubo intento desde que se abrió la app.;components/biometria/RelatorioRegistros.tsx
+ausência;;absence;ausencia;services/PontoRegras.ts
+com.dntecnologia.tirvutab;;com.dntecnologia.tirvutab;com.dntecnologia.tirvutab;components/biometria/PainelQuiosque.tsx
+concluída;;completed;completada;components/biometria/RelatorioRegistros.tsx
+câmera;;camera;cámara;screens/Permissions.tsx
+dd/mm/aaaa;;dd/mm/yyyy;dd/mm/aaaa;components/terminal/ChecklistTerminal.tsx
+dezembro;;December;diciembre;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+dom;;Sun;dom;components/biometria/RelatorioRegistros.tsx
+domingo;;Sunday;domingo;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+e mais {n};;and {n} more;y {n} más;components/biometria/BiometriaOffcanvas.tsx
+em instantes;;in a moment;en un instante;components/home/TelaDescansoAtividade.tsx
+em {h}h;;in {h}h;en {h}h;"services/JanelaAtividade.ts faltaAte (puro; via TM na TelaDescansoAtividade)"
+em {h}h {min}min;;in {h}h {min}min;en {h}h {min}min;"services/JanelaAtividade.ts faltaAte (puro; via TM na TelaDescansoAtividade)"
+em {min}min;;in {min}min;en {min}min;"services/JanelaAtividade.ts faltaAte (puro; via TM na TelaDescansoAtividade)"
+encontrada(s);;found;encontrada(s);components/biometria/CapturaBiometria.tsx
+falha no tablet.;;tablet failure.;falla en la tablet.;components/biometria/RelatorioRegistros.tsx
+falha no tablet: {mensagem}.;;tablet failure: {mensagem}.;falla en la tablet: {mensagem}.;components/biometria/RelatorioRegistros.tsx
+fevereiro;;February;febrero;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+há 1 min;;1 min ago;hace 1 min;components/home/MovimentoDoPosto.tsx
+há {h}h;;{h}h ago;hace {h}h;components/home/MovimentoDoPosto.tsx
+há {h}h{n};;{h}h{n} ago;hace {h}h{n};components/home/MovimentoDoPosto.tsx
+há {minutos} min;;{minutos} min ago;hace {minutos} min;components/home/MovimentoDoPosto.tsx
+inativo;;inactive;inactivo;components/reconhecimento/PontoPorCpf.tsx
+janeiro;;January;enero;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+julho;;July;julio;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+junho;;June;junio;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+localização;;location;ubicación;screens/Permissions.tsx
+maio;;May;mayo;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+mais 1 coletor;;1 more device;1 dispositivo más;components/autocadastro/AutoCadastro.tsx
+mais provável;;most likely;más probable;components/reconhecimento/PontoPorCpf.tsx
+mais {v} coletores;;{v} more devices;{v} dispositivos más;components/autocadastro/AutoCadastro.tsx
+março;;March;marzo;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+no cadastro;;registered;en el registro;components/biometria/CapturaBiometria.tsx
+novembro;;November;noviembre;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+não está disponível;;is not available;no está disponible;components/reconhecimento/SemReconhecimento.tsx
+não estão disponíveis;;are not available;no están disponibles;components/reconhecimento/SemReconhecimento.tsx
+o servidor não respondeu ({mensagem}). Nova tentativa em instantes.;;the server did not respond ({mensagem}). New attempt in a moment.;el servidor no respondió ({mensagem}). Nuevo intento en unos instantes.;components/biometria/RelatorioRegistros.tsx
+o servidor não respondeu. Nova tentativa em instantes.;;the server did not respond. New attempt in a moment.;el servidor no respondió. Nuevo intento en unos instantes.;components/biometria/RelatorioRegistros.tsx
+o servidor recusou este coletor. Confira o Tirvu TAB no TirvuAdm.;;the server rejected this device. Check the Tirvu TAB in TirvuAdm.;el servidor rechazó este dispositivo. Verifique el Tirvu TAB en TirvuAdm.;components/biometria/RelatorioRegistros.tsx
+o servidor recusou este coletor: {mensagem}. Confira o Tirvu TAB no TirvuAdm.;;the server rejected this device: {mensagem}. Check the Tirvu TAB in TirvuAdm.;el servidor rechazó este dispositivo: {mensagem}. Verifique el Tirvu TAB en TirvuAdm.;components/biometria/RelatorioRegistros.tsx
+o servidor recusou este registro.;;the server rejected this record.;el servidor rechazó este registro.;components/biometria/RelatorioRegistros.tsx
+outubro;;October;octubre;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+pelo CPF;;by CPF;por CPF;components/biometria/RelatorioRegistros.tsx
+pessoa;;person;persona;"components/biometria/CapturaBiometria.tsx; components/terminal/LivroOcorrencia.tsx"
+pessoas;;people;personas;"components/biometria/CapturaBiometria.tsx; components/terminal/LivroOcorrencia.tsx"
+por {0};;by {0};por {0};components/terminal/LivroOcorrencia.tsx
+previsão: {tipo};;expected: {tipo};previsión: {tipo};components/biometria/RelatorioRegistros.tsx
+qua;;Wed;mié;components/biometria/RelatorioRegistros.tsx
+quarta-feira;;Wednesday;miércoles;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+qui;;Thu;jue;components/biometria/RelatorioRegistros.tsx
+quinta-feira;;Thursday;jueves;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+registro hoje;;record today;registro hoy;components/home/MovimentoDoPosto.tsx
+registros hoje;;records today;registros hoy;components/home/MovimentoDoPosto.tsx
+seg;;Mon;lun;components/biometria/RelatorioRegistros.tsx
+segunda-feira;;Monday;lunes;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+sem biometria;;no biometrics;sin biometría;"components/biometria/BiometriaOffcanvas.tsx; components/biometria/CapturaBiometria.tsx"
+sem conexão com o servidor. Confira a internet do posto.;;no connection to the server. Check the site's internet.;sin conexión con el servidor. Verifique la internet del puesto.;components/biometria/RelatorioRegistros.tsx
+sem movimento;;no activity;sin movimiento;components/home/MovimentoDoPosto.tsx
+sem rosto reconhecível;;no recognizable face;sin rostro reconocible;components/biometria/BiometriaOffcanvas.tsx
+setembro;;September;septiembre;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+seu Posto de Serviço;;your Service Site;su Puesto de Servicio;services/PontoRegras.ts
+sex;;Fri;vie;components/biometria/RelatorioRegistros.tsx
+sexta-feira;;Friday;viernes;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+sua Jornada de Trabalho;;your Work Schedule;su Jornada de Trabajo;services/PontoRegras.ts
+sáb;;Sat;sáb;components/biometria/RelatorioRegistros.tsx
+sábado;;Saturday;sábado;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+ter;;Tue;mar;components/biometria/RelatorioRegistros.tsx
+terça-feira;;Tuesday;martes;"components/home/TelaDescansoAtividade.tsx; screens/Home.tsx"
+tocou ENTRADA;;tapped CLOCK IN;tocó ENTRADA;components/biometria/RelatorioRegistros.tsx
+tocou ENTRADA EXTRA;;tapped EXTRA CLOCK IN;tocó ENTRADA EXTRA;components/biometria/RelatorioRegistros.tsx
+tocou RETORNO INTERVALO;;tapped BREAK END;tocó FIN DE PAUSA;components/biometria/RelatorioRegistros.tsx
+tocou SAÍDA;;tapped CLOCK OUT;tocó SALIDA;components/biometria/RelatorioRegistros.tsx
+tocou SAÍDA EXTRA;;tapped EXTRA CLOCK OUT;tocó SALIDA EXTRA;components/biometria/RelatorioRegistros.tsx
+tocou SAÍDA INTERVALO;;tapped BREAK START;tocó INICIO DE PAUSA;components/biometria/RelatorioRegistros.tsx
+vs. ontem nesta hora;;vs. yesterday at this time;vs. ayer a esta hora;components/home/MovimentoDoPosto.tsx
+{0} - {1} de {2};;{0} - {1} of {2};{0} - {1} de {2};screens/Onboarding.tsx
+{0} biometrias;;{0} biometrics;{0} biometrías;screens/Reconhecimento.tsx
+{0} de {1} cadastradas · {2};;{0} of {1} registered · {2};{0} de {1} registradas · {2};components/biometria/BiometriaOffcanvas.tsx
+{0} pergunta(s) deste checklist precisam de assinatura ou outro recurso do app e não aparecem no coletor.;;{0} question(s) in this checklist need a signature or another app feature and don't show on the device.;{0} pregunta(s) de esta lista de verificación necesitan firma u otro recurso de la app y no aparecen en el dispositivo.;components/terminal/ChecklistTerminal.tsx
+{0} registro(s);;{0} record(s);{0} registro(s);components/biometria/RelatorioRegistros.tsx
+{0} sem confirmação do servidor;;{0} without server confirmation;{0} sin confirmación del servidor;screens/Home.tsx
+{0} {1} neste app. O Expo Go não embarca módulos nativos de terceiros. O reconhecimento facial só roda em um dev build (expo run:android).;;{0} {1} in this app. Expo Go doesn't ship third-party native modules. Facial recognition only runs in a dev build (expo run:android).;{0} {1} en esta app. Expo Go no incluye módulos nativos de terceros. El reconocimiento facial solo funciona en un dev build (expo run:android).;components/reconhecimento/SemReconhecimento.tsx
+{0}, a partir de agora você já pode tocar em {1} na tela inicial.;;{0}, from now on you can tap {1} on the home screen.;{0}, a partir de ahora ya puede tocar {1} en la pantalla de inicio.;components/autocadastro/AutoCadastro.tsx
+{0}, sua foto foi substituída em todos os coletores. Toque em {1} e confira se o reconhecimento melhorou.;;{0}, your photo was replaced on all devices. Tap {1} and check whether recognition improved.;{0}, su foto fue reemplazada en todos los dispositivos. Toque {1} y verifique si el reconocimiento mejoró.;components/autocadastro/AutoCadastro.tsx
+{0}, você já pode tocar em {1} neste coletor. Estamos sem conexão agora: a sua biometria ficou guardada aqui e é enviada ao servidor sozinha quando a internet voltar — e aí passa a valer também nos outros coletores do seu posto.;;{0}, you can now tap {1} on this device. We're offline right now: your biometrics were stored here and are sent to the server by themselves when the internet is back — and then they also work on the other devices of your site.;{0}, ya puede tocar {1} en este dispositivo. Estamos sin conexión ahora: su biometría quedó guardada aquí y se envía sola al servidor cuando vuelva internet — y entonces también vale en los otros dispositivos de su puesto.;components/autocadastro/AutoCadastro.tsx
+{0}, você já tinha biometria cadastrada, então aproveitamos a que já existe — nenhuma foto nova foi guardada. Este coletor já reconhece você: toque em {1} na tela inicial.;;{0}, you already had registered biometrics, so we used the existing one — no new photo was saved. This device already recognizes you: tap {1} on the home screen.;{0}, usted ya tenía biometría registrada, así que aprovechamos la que ya existe — no se guardó ninguna foto nueva. Este dispositivo ya lo reconoce: toque {1} en la pantalla de inicio.;components/autocadastro/AutoCadastro.tsx
+{0}“Não estou na lista”.;;{0}“I'm not on the list”.;{0}“No estoy en la lista”.;components/terminal/LivroOcorrencia.tsx
+{biometrias} foto(s) OK;;{biometrias} photo(s) OK;{biometrias} foto(s) OK;components/biometria/BiometriaOffcanvas.tsx
+{dia}, {n} de {mes};;{dia}, {mes} {n};{dia}, {n} de {mes};components/home/TelaDescansoAtividade.tsx
+{dia}, {n} de {mes} de {ano};;{dia}, {mes} {n}, {ano};{dia}, {n} de {mes} de {ano};screens/Home.tsx
+{fotos} foto(s) OK;;{fotos} photo(s) OK;{fotos} foto(s) OK;components/biometria/CapturaBiometria.tsx
+{hhmm} (há {haQuanto});;{hhmm} ({haQuanto} ago);{hhmm} (hace {haQuanto});components/biometria/RelatorioRegistros.tsx
+{hhmm} (há {haQuanto}): {texto};;{hhmm} ({haQuanto} ago): {texto};{hhmm} (hace {haQuanto}): {texto};components/biometria/RelatorioRegistros.tsx
+{lista}. Confira as fotos: se forem pessoas diferentes, apague e recadastre.;;{lista}. Check the photos: if they are different people, delete and register again.;{lista}. Verifique las fotos: si son personas diferentes, elimine y registre de nuevo.;components/biometria/BiometriaOffcanvas.tsx
+{naoSubiram} ainda no tablet, sem subir;;{naoSubiram} still on the tablet, not uploaded;{naoSubiram} aún en la tablet, sin enviar;components/biometria/RelatorioRegistros.tsx
+{naoSubiram} registro(s) ainda não subiram;;{naoSubiram} record(s) not uploaded yet;{naoSubiram} registro(s) aún no enviados;components/biometria/RelatorioRegistros.tsx
+{nomes}{mais}. Duas fotos da MESMA pessoa ficaram distantes demais. Provavelmente uma delas é de outra pessoa.;;{nomes}{mais}. Two photos of the SAME person ended up too far apart. Probably one of them is of another person.;{nomes}{mais}. Dos fotos de la MISMA persona quedaron demasiado distantes. Probablemente una de ellas es de otra persona.;components/biometria/BiometriaOffcanvas.tsx
+"{nome} deixa de ser reconhecida em TODOS os coletores deste local (os tablets que atendem os mesmos postos que este) e não conseguirá bater o ponto neles até ser cadastrada de novo.
+
+A face não é apagada: ela segue valendo em coletores de outros locais onde a pessoa esteja vinculada. Para apagar a face de vez, use o TirvuAdm.";;"{nome} will no longer be recognized on ANY device at this location (the tablets that serve the same sites as this one) and won't be able to punch on them until registered again.
+
+The face is not deleted: it keeps working on devices at other locations where the person is linked. To delete the face for good, use TirvuAdm.";"{nome} deja de ser reconocida en TODOS los dispositivos de este lugar (las tablets que atienden los mismos puestos que esta) y no podrá marcar en ellos hasta ser registrada de nuevo.
+
+El rostro no se borra: sigue valiendo en dispositivos de otros lugares donde la persona esté vinculada. Para borrar el rostro definitivamente, use TirvuAdm.";components/biometria/BiometriaOffcanvas.tsx
+"{nome} foi removida dos coletores deste local, mas tem um vínculo feito fora dele (rodízio ou compartilhamento entre locais) que a mantém reconhecida AQUI. Ela volta a aparecer nesta lista na próxima sincronização.
+
+Para tirá-la de vez, remova esse vínculo no TirvuAdm.";;"{nome} was removed from this location's devices, but has a link made outside it (rotation or sharing between locations) that keeps the person recognized HERE. They will show up in this list again on the next sync.
+
+To remove them for good, remove that link in TirvuAdm.";"{nome} fue eliminada de los dispositivos de este lugar, pero tiene una vinculación hecha fuera de él (rotación o compartición entre lugares) que la mantiene reconocida AQUÍ. Vuelve a aparecer en esta lista en la próxima sincronización.
+
+Para quitarla definitivamente, elimine esa vinculación en TirvuAdm.";components/biometria/BiometriaOffcanvas.tsx
+{nome}, seu cadastro está inativo;;{nome}, your registration is inactive;{nome}, su registro está inactivo;services/PontoRegras.ts
+{nome}, seu ponto já foi registrado;;{nome}, your punch has already been recorded;{nome}, su marcación ya fue registrada;services/PontoRegras.ts
+{nome}, seu registro está bloqueado;;{nome}, your punching is blocked;{nome}, su registro está bloqueado;services/PontoRegras.ts
+{nome}, sua biometria já está cadastrada e vale em todos os coletores. Este aparelho já foi liberado para você.;;{nome}, your biometrics are already registered and work on all devices. This device has already been released for you.;{nome}, su biometría ya está registrada y vale en todos los dispositivos. Este dispositivo ya fue liberado para usted.;components/autocadastro/AutoCadastro.tsx
+{nome}, você não registra ponto;;{nome}, you don't record punches;{nome}, usted no registra marcaciones;"screens/Reconhecimento.tsx; services/PontoRegras.ts"
+{n} biometrias prontas;;{n} biometrics ready;{n} biometrías listas;screens/Home.tsx
+{n} dias;;{n} days;{n} días;components/biometria/RelatorioRegistros.tsx
+{n} pendente;;{n} pending;{n} pendiente;screens/Home.tsx
+{n} pendentes;;{n} pending;{n} pendientes;screens/Home.tsx
+{n} pessoa vinculada, nenhuma biometria utilizável — verifique em Acesso restrito;;{n} linked person, no usable biometrics — check Restricted access;{n} persona vinculada, ninguna biometría utilizable — verifique en Acceso restringido;screens/Home.tsx
+{n} pessoas vinculadas, nenhuma biometria utilizável — verifique em Acesso restrito;;{n} linked people, no usable biometrics — check Restricted access;{n} personas vinculadas, ninguna biometría utilizable — verifique en Acceso restringido;screens/Home.tsx
+{n} posto vinculado ao {tab};;{n} site linked to {tab};{n} puesto vinculado a {tab};components/home/PostosPermitidos.tsx
+{n} postos vinculados ao {tab};;{n} sites linked to {tab};{n} puestos vinculados a {tab};components/home/PostosPermitidos.tsx
+{pendentes} registro(s) de ponto ainda não subiram;;{pendentes} punch record(s) not uploaded yet;{pendentes} registro(s) de marcación aún no enviados;components/biometria/BiometriaOffcanvas.tsx
+{problema} com foto inválida;;{problema} with an invalid photo;{problema} con foto inválida;components/biometria/BiometriaOffcanvas.tsx
+{retido} de outro Tirvu ID;;{retido} from another Tirvu ID;{retido} de otro Tirvu ID;components/biometria/RelatorioRegistros.tsx
+{semDesfecho} enviado(s) há mais de 15 min sem resposta;;{semDesfecho} sent more than 15 min ago with no response;{semDesfecho} enviado(s) hace más de 15 min sin respuesta;components/biometria/RelatorioRegistros.tsx
+"{subiram} enviado(s); {depois} continua(m) no tablet.";;"{subiram} sent; {depois} still on the tablet.";"{subiram} enviado(s); {depois} sigue(n) en la tablet.";components/biometria/RelatorioRegistros.tsx
+{subiram} registro(s) enviado(s). Nada ficou no tablet.;;{subiram} record(s) sent. Nothing was left on the tablet.;{subiram} registro(s) enviado(s). No quedó nada en la tablet.;components/biometria/RelatorioRegistros.tsx
+{v} está em {lista}, e este Tirvu TAB atende {lista2}.;;{v} is at {lista}, and this Tirvu TAB serves {lista2}.;{v} está en {lista}, y este Tirvu TAB atiende {lista2}.;components/reconhecimento/PontoPorCpf.tsx
+{v} está em {lista}, e este Tirvu TAB atende {lista2}. Cadastre-se no coletor do seu posto ou peça ao fiscal para vincular este posto no TirvuAdm.;;{v} is at {lista}, and this Tirvu TAB serves {lista2}. Register on your site's device or ask the supervisor to link this site in TirvuAdm.;{v} está en {lista}, y este Tirvu TAB atiende {lista2}. Regístrese en el dispositivo de su puesto o pida al supervisor que vincule este puesto en TirvuAdm.;components/autocadastro/AutoCadastro.tsx
+{v} não registra ponto;;{v} doesn't record punches;{v} no registra marcaciones;components/reconhecimento/PontoPorCpf.tsx
+· inativo;;· inactive;· inactivo;components/autocadastro/AutoCadastro.tsx
+· mais provável;;· most likely;· más probable;components/autocadastro/AutoCadastro.tsx
+· posto onde o ponto é registrado;;· site where the punch is recorded;· puesto donde se registra la marcación;components/home/PostosPermitidos.tsx
+· tocar para recalcular;;· tap to recalculate;· tocar para recalcular;screens/Home.tsx
+· {n} cadastro aguardando envio;;· {n} registration waiting to be sent;· {n} registro esperando envío;screens/Home.tsx
+· {n} cadastros aguardando envio;;· {n} registrations waiting to be sent;· {n} registros esperando envío;screens/Home.tsx
+· {n} sendo preparada;;· {n} being prepared;· {n} en preparación;screens/Home.tsx
+· {n} sendo preparadas;;· {n} being prepared;· {n} en preparación;screens/Home.tsx
+Ótimo, segure assim ({round}/{FRAMES_CADASTRO});;Great, hold it like this ({round}/{FRAMES_CADASTRO});Excelente, manténgase así ({round}/{FRAMES_CADASTRO});components/biometria/CapturaBiometria.tsx
+ÚLTIMA BATIDA;;LAST PUNCH;ÚLTIMA MARCACIÓN;components/home/MovimentoDoPosto.tsx
+Última tentativa de envio;;Last upload attempt;Último intento de envío;components/biometria/RelatorioRegistros.tsx
+Último registro enviado;;Last record sent;Último registro enviado;components/biometria/RelatorioRegistros.tsx
+Últimos registros;;Latest records;Últimos registros;screens/Home.tsx

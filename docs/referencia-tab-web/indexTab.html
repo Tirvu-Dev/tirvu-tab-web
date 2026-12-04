@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <title>Tirvu+ | Tab</title>
+    <meta charset="UTF-8">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="assets/script/tirvu/tirvu-text.js"></script>
+    <script src="assets/script/tirvu/tirvu.js?ref=21082026"></script>
+    <link rel="stylesheet" href="assets/css/tirvu.css"/>
+
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="bingbot" content="noindex, nofollow">
+
+    <script src="assets/face/face-api.js"></script>
+    <script src="assets/face/commons.js"></script>
+    <script src="assets/face/faceDetectionControlsTiny.js"></script>
+
+    <!-- ArcFace (InsightFace w600k_mbf) via onnxruntime-web: é ele que gera
+         o descritor. O face-api ficou só com detecção e landmarks — o
+         descritor dele não separa esta população (medido: 61,8% de
+         sobreposição). O .wasm e o .onnx só descem no primeiro uso. -->
+    <script src="assets/face/arcface/ort.wasm.min.js"></script>
+    <script src="assets/face/arcface/arcface.js"></script>
+    <style>
+        body {
+            background-color: #f8f9fa !important;
+        }
+
+        #divRedesSociais a {
+            padding-left: 4px !important;
+            padding-right: 4px !important;
+            color: #9b9b9b !important;
+            text-decoration: none !important;
+        }
+
+        #divRedesSociais i {
+            cursor: pointer;
+        }
+
+        #divRedesSociais a:hover {
+            color: #666 !important;
+        }
+
+        .FundoLoginCPF,
+        .FundoLoginSenha,
+        .FundoHash,
+        .FundoLoginConfirmacao {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 30px 30px 0px 0px;
+            z-index: 3 !important;
+            background-color: #f8f9fa !important;
+            height: calc(100% - 110px);
+            position: absolute;
+        }
+
+        .FundoLoginCPF > div,
+        .FundoLoginSenha > div,
+        .FundoHash > div,
+        .FundoLoginConfirmacao > div {
+            max-width: 500px;
+        }
+
+        .Logo {
+            width: calc(100vw + 1px) !important;
+            height: 150px !important;
+            padding: 0px !important;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+
+        input.form-control {
+            outline: none !important;
+            font-size: 1rem;
+        }
+
+        .form-floating > .form-control-plaintext ~ label, .form-floating > .form-control:focus ~ label, .form-floating > .form-control:not(:placeholder-shown) ~ label, .form-floating > .form-select ~ label {
+            font-size: 0.8rem;
+            top: 0;
+            color: #999;
+        }
+
+        select {
+            outline: none !important;
+            border-color: #CCC !important;
+            height: 50px;
+        }
+
+        body {
+            background-color: #FFF;
+        }
+
+        .Logo {
+            height: 140px !important;
+            padding: 0px !important;
+            display: initial;
+        }
+
+        html, head, body, div, form {
+            overflow: hidden !important;
+        }
+
+        hr {
+            border-top: 1px solid rgba(0, 0, 0, 0.07);
+        }
+
+        .divPaiLogin {
+            width: 100% !important;
+        }
+
+        .btn:not(#btPesquisar) {
+            font-size: 1rem !important;
+        }
+
+        .imgTirvuLogo {
+            height: auto;
+            max-width: 60%;
+            max-height: 80px;
+            width: auto;
+        }
+
+        /* RECONHECIMENTO FACIAL */
+        #area {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            margin: auto;
+            box-shadow: none;
+            padding: 0px;
+            width: 100%;
+            height: 100%;
+            max-width: 650px;
+            max-height: 488px;
+            background-color: transparent !important;
+            position: absolute;
+            z-index: 6;
+            border: 4px solid rgba(0,0,0,0.8)
+        }
+
+        #area video {
+            z-index: 9999999 !important;
+            height: 100%;
+            transform: scaleX(-1);
+        }
+
+        #imagemConvertida {
+            height: 100%;
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            margin: auto;
+            z-index: 5 !important;
+            transform: scaleX(-1);
+        }
+
+        .BotaoAcao a i {
+            width: 100% !important;
+            position: absolute;
+            margin-bottom: 70px !important;
+        }
+
+        #overlay {
+            top: 0px !important;
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: auto;
+            transform: scaleX(-1);
+        }
+
+        #canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: scaleX(-1);
+            height: 100%;
+        }
+
+        #lblMensagemAutoFoto {
+            position: absolute;
+            width: calc(100% + 0px);
+            height: 45px;
+            text-align: center;
+            font-size: 16px;
+            color: #FFF !important;
+            bottom: 0px;
+            z-index: 1;
+            font-weight: 500 !important;
+            padding-top: 10px;
+            left: 0px;
+        }
+
+        #lblMensagemAutoFoto[tipo="R"] {
+            background-color: red !important;
+        }
+
+        #lblMensagemAutoFoto[tipo="B"] {
+            background-color: forestgreen !important;
+        }
+
+        #lblMensagemAutoFotoTit {
+            position: absolute;
+            width: calc(100% + 0px);
+            height: 25px;
+            text-align: center;
+            font-size: 14px;
+            color: #FFF !important;
+            bottom: 45px;
+            z-index: 1;
+            font-weight: bold !important;
+            padding-top: 2px;
+            left: 0px;
+        }
+
+        #lblMensagemAutoFotoTit[tipo="R"] {
+            background-color: #ffbfbf !important;
+            color: #f60000 !important;
+        }
+
+        #lblMensagemAutoFotoTit[tipo="B"] {
+            background-color: #b6ffb6 !important;
+            color: #1a821a !important;
+        }
+
+        #divFotografia {
+            width: 100%;
+            height: 100%;
+            margin: 0px;
+            padding: 0px;
+            background-color: rgba(0, 0, 0, .6) !important;
+        }
+
+        #LogoFoto {
+            filter: brightness(100);
+            position: absolute;
+            z-index: 6;
+            height: 80px;
+            top: 0px;
+            left: 9px;
+        }
+
+        @media (max-width: 767px) {
+            #imagemConvertida {
+                width: 100% !important;
+                height: initial !important;
+            }
+
+            #area {
+                max-width: 100%;
+                max-height: 100%;
+            }
+
+            #overlay {
+                height: 100% !important;
+            }
+        }
+
+        #btImagem {
+            width: 60px;
+            height: 60px;
+            background-color: #FFF;
+            border-radius: 50%;
+            position: absolute;;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            margin: auto;
+            border: 2px solid #CCC !important;
+            outline: none !important;
+            z-index: 5;
+        }
+
+        #btImagem:hover {
+            background-color: #DDD;
+        }
+
+        .swal2-confirm.objHidden {
+            display: none !important;
+        }
+
+        .objHidden {
+            display: none !important;
+        }
+        
+        .divConfig{
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            z-index: 1;
+        }
+
+        @media (min-width: 600px) {
+            .swal2-popup {
+                max-width: 600px;
+            }
+        }
+    </style>
+</head>
+<body style="height: inherit !important">
+<script>document.write(ProgressLoad)</script>
+<div class="col-12 Logo" style="background-image: linear-gradient(to bottom, #294956, #233b45) !important; z-index: 1; display: none;">
+    <img src="assets/images/logo_login_horizontal.gif" loading="lazy"
+         style="height: 75px;position: absolute;top: 15px;right: 0; left: 0; margin: auto;" alt="Logo Tirvu"/>
+</div>
+
+<div class="col-12 divPaiLogin" style="padding: 0px; width: 100%; margin-top: 100px">
+    <div class="col-12 FundoHash justify-content-center" id="FundoHash" style="display: none">
+        <div class="col-12 align-items-center" style="">
+            <div class="col-12 text-center mt-4">
+                <img id="imgTirvuID" src="" style="height: 200px" alt="Imagem Tirvu ID" loading="lazy"/><br>
+            </div>
+
+            <div class="col-10 offset-1 mt-3">
+                <div class="form-floating mb-3">
+                    <input id="txtTirvuID" type="text" class="form-control" tirvu-required="S" tirvu-placeholder="N"
+                           placeholder="Informe seu Tirvu ID"/>
+                    <label for="txtTirvuID"><i class="bi bi-building-lock"></i>&nbsp;&nbsp;Informe seu
+                        Tirvu ID</label>
+                </div>
+
+                <a href="javascript:void(0)" id="btTirvuId" class="btn btn-success btn-lg w-100 pt-2 pb-2"><i
+                        class="bi bi-arrow-right-circle"></i>&nbsp;&nbsp;Avançar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 FundoHash justify-content-center" id="FundoTirvuTab" style="display: none">
+        <div class="col-12 align-items-center" style="">
+            <div class="col-12 text-center mt-4">
+                <img id="imgTirvuTAB" src="" style="height: 200px" alt="Imagem TirvuTAB" loading="lazy"/><br>
+            </div>
+
+            <div class="col-10 offset-1 mt-3">
+                <div class="form-floating mb-3">
+                    <input id="txtTirvuTab" type="tel" class="form-control" tirvu-required="S" tirvu-type="tirvu-tab"
+                           tirvu-placeholder="N"
+                           placeholder="Informe o Tirvu TAB" autocomplete="off"/>
+                    <label for="txtTirvuTab"><i class="bi bi-tablet-fill"></i>&nbsp;&nbsp;Informe o
+                        Tirvu TAB</label>
+                </div>
+
+                <a href="javascript:void(0)" id="btTirvuTab" class="btn btn-success btn-lg w-100 pt-2 pb-2"><i
+                        class="bi bi-check-all"></i>&nbsp;&nbsp;Validar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 FundoHash justify-content-center px-0" id="FundoTirvuMenu" style="display: none">
+        <!-- Coluna flex: o card do ponto absorve a sobra e os demais têm
+             altura própria. Antes era height: calc(100% - 305px) no card, e
+             esse 305 tinha que ser recalculado à mão a cada elemento novo —
+             foi assim que o status da galeria acabou por cima do logo do
+             rodapé. O padding inferior reserva a faixa do logo. -->
+        <div class="col-12 align-items-center px-3 d-flex flex-column" style="height: 100%; padding-bottom: 56px;">
+            <div class="col-12 p-0 text-center d-flex align-content-center justify-content-center align-items-center flex-shrink-0"
+                 style="height: 120px">
+                <img class="imgTirvuLogo" src="" alt="Logo" loading="lazy"/>
+            </div>
+
+            <!-- flex-shrink explícito: o .col-12 do Bootstrap aplica
+                 "flex: 0 0 auto", então sem isto o card nunca encolhe, o
+                 conteúdo transborda e o botão "Cadastrar Biometria" some em
+                 telas mais baixas. -->
+            <div id="btPontoEletronico" class="col-12 card mt-0 shadow text-black d-flex justify-content-center flex-grow-1"
+                 style="min-height: 160px; max-height: 600px; overflow: hidden; flex-shrink: 1;">
+                <div class="col-12 text-center justify-content-center align-items-center" style="height: 100%">
+                    <img src="assets/images/SelfiePonto4.svg" id="imgBotaoPonto" alt="Imagem Selfie" style="max-height: 80%" loading="lazy"/>
+                    <label class="fs-3 text-nowrap">Registrar Ponto Eletrônico</label>
+                </div>
+            </div>
+
+            <div id="btPrimeiroAcesso" class="col-12 shadow card mt-4 text-nowrap text-black flex-shrink-0"
+                 style="height: 100px; border-left-color: #f1b500;">
+                <i class="bi bi-person-plus ms-3 position-absolute"
+                   style="font-size: 27pt; margin-top: 22px; color: #f1b500"></i>
+                <label class="text-nowrap fs-3" style="margin: 32px 0px 0px 62px;color: #f1b500">Cadastrar
+                    Biometria</label>
+            </div>
+
+            <!-- Estado da galeria de biometrias: o tablet fica ligado o dia
+                 todo sem ninguém olhando log, então o que trava o ponto
+                 precisa aparecer aqui. A altura é reservada mesmo vazio para
+                 o layout não pular quando a mensagem muda. -->
+            <label id="lblStatusBiometrias" class="col-12 text-center text-muted small mt-3 mb-0 flex-shrink-0"
+                   style="min-height: 20px; line-height: 20px;"></label>
+
+            <div class="dropdown" id="dropAcoes" style="display: contents;">
+                <a href="javascript:void(0)" class="btn btn-primary rounded-pill" title="Clique para Ações" style="outline: none; border: none  !important; text-decoration: none;white-space: nowrap;padding: 3px 0 0 0;margin: 0; position: absolute;left: 12px;top: 10px;font-size: 20px !important;height: 35px;width: 35px;text-align: center !important;" type="button" id="btDropAcoes" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-three-dots"></i></a>
+
+                <ul class="dropdown-menu" aria-labelledby="dropAcoes">
+                    <li style="font-size: 10pt"><a id="btVerBiometrias" class="dropdown-item btn" href="javascript:void(0)"><i class="bi bi-camera"></i>&nbsp;&nbsp;Biometrias</a></li>
+                    <li class="dropdown-divider"></li>
+                    <li style="font-size: 10pt"><a id="btRefresh" class="dropdown-item btn" href="javascript:void(0)"><i class="bi bi-arrow-repeat"></i>&nbsp;&nbsp;Refresh</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 FundoLoginCPF justify-content-center" id="FundoLoginCPF" style="display: none">
+        <div class="col-12 align-items-center px-3" style="">
+            <div class="col-12 p-0 text-center d-flex align-content-center justify-content-center align-items-center"
+                 style="height: 120px">
+                <img class="imgTirvuLogo" src="" alt="Logo" loading="lazy"/>
+            </div>
+            <div class="col-12 mt-4">
+                <div class="form-floating mb-3">
+                    <input id="txtCPF" type="tel" class="form-control" tirvu-required="S" tirvu-placeholder="N"
+                           placeholder="Informe seu CPF" tirvu-type="cpf"/>
+                    <label for="txtCPF"><i class="bi bi-person-bounding-box"></i>&nbsp;&nbsp;Informe seu CPF</label>
+                </div>
+
+                <a href="javascript:void(0)" id="btValidar" class="btn btn-success btn-lg w-100 pt-2 pb-2"><i
+                        class="bi bi-check-all"></i>&nbsp;&nbsp;Validar CPF</a>
+
+                <a href="javascript:void(0)" id="btVoltar"
+                   class="btn btn-outline-secondary btn-lg w-100 pt-2 pb-2 mt-2"><i
+                        class="bi bi-arrow-left-circle"></i>&nbsp;&nbsp;Voltar</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 FundoLoginConfirmacao justify-content-center" id="FundoLoginConfirmacao" style="display: none">
+        <div class="col-12 align-items-center px-3" style="">
+            <div class="col-12 p-0 text-center d-flex align-content-center justify-content-center align-items-center"
+                 style="height: 120px">
+                <img class="imgTirvuLogo" src="" alt="Logo" loading="lazy"/>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select id="cboNascimento" class="form-select" tirvu-required="S"></select>
+                <label for="cboNascimento">Qual sua Data de Nascimento?</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select id="cboSobrenome" class="form-select" tirvu-required="S"></select>
+                <label for="cboSobrenome">Qual seu sobrenome?</label>
+            </div>
+            <a href="javascript:void(0)" id="btConfirmarDados" class="btn btn-success btn-lg w-100 pt-2 pb-2"><i
+                    class="bi bi-arrow-right-circle"></i>&nbsp;&nbsp;Avançar</a>
+
+            <a href="javascript:void(0)" id="btVoltar3"
+               class="btn btn-outline-secondary btn-lg w-100 pt-2 pb-2 mt-2"><i
+                    class="bi bi-arrow-left-circle"></i>&nbsp;&nbsp;Voltar</a>
+        </div>
+    </div>
+    <div class="col-12 FundoLoginConfirmacao justify-content-center" id="FundoLoginSenhaNova" style="display: none">
+        <div class="col-12 align-items-center px-3" style="">
+            <div class="col-12 p-0 text-center d-flex align-content-center justify-content-center align-items-center"
+                 style="height: 120px">
+                <img class="imgTirvuLogo" src="" alt="Logo" loading="lazy"/>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input id="txtNovaSenha" type="password" class="form-control" tirvu-required="S"
+                       placeholder="Informe a Nova Senha" style="text-transform: none !important;"/>
+                <label for="txtNovaSenha"><i class="bi bi-key-fill"></i>&nbsp;&nbsp;Informe a Nova Senha</label>
+
+            </div>
+            <div class="form-floating mb-3">
+                <input id="txtNovaSenhaConf" type="password" class="form-control" tirvu-required="S"
+                       placeholder="Confirme a Nova Senha" style="text-transform: none !important;"/>
+                <label for="txtNovaSenhaConf"><i class="bi bi-key-fill"></i>&nbsp;&nbsp;Confirme a Nova Senha</label>
+            </div>
+
+            <a href="javascript:void(0)" id="btAcessarNovaSenha" class="btn btn-success btn-lg w-100 pt-2 pb-2"><i
+                    class="bi bi-floppy"></i>&nbsp;&nbsp;Salvar</a>
+
+            <a href="javascript:void(0)" id="btVoltar4"
+               class="btn btn-outline-secondary btn-lg w-100 pt-2 pb-2 mt-2"><i
+                    class="bi bi-arrow-left-circle"></i>&nbsp;&nbsp;Voltar</a>
+        </div>
+    </div>
+    <div class="col-12 FundoLoginSenha justify-content-center" id="FundoLoginSenha" style="display: none;">
+        <div class="col-12 align-items-center px-3" style="">
+            <div class="col-12 p-0 text-center d-flex align-content-center justify-content-center align-items-center"
+                 style="height: 120px">
+                <img class="imgTirvuLogo" src="" alt="Logo" loading="lazy"/>
+            </div>
+            <div class="col-12 mt-4">
+                <div class="form-floating mb-3">
+                    <input id="txtSenha" type="password" class="form-control" tirvu-required="S"
+                           placeholder="Informe sua Senha" style="text-transform: none !important;"/>
+                    <label for="txtSenha"><i class="bi bi-key-fill"></i>&nbsp;&nbsp;Informe sua Senha</label>
+                </div>
+
+                <a href="javascript:void(0)" id="btAcessar" class="btn btn-success btn-lg w-100 pt-2 pb-2"><i
+                        class="bi bi-lock"></i>&nbsp;&nbsp;Validar Senha</a>
+
+                <a href="javascript:void(0)" id="btVoltar2"
+                   class="btn btn-outline-secondary btn-lg w-100 pt-2 pb-2 mt-2"><i
+                        class="bi bi-arrow-left-circle"></i>&nbsp;&nbsp;Voltar</a>
+            </div>
+        </div>
+    </div>
+    
+    <img id="imgLogoMobile" src="assets/images/logo_dn_horizontal.gif" alt="Logo" loading="lazy"
+         style="position: absolute; right: 0; left: 0; bottom: 8px; margin: auto; cursor: pointer; height: 40px; opacity: 0.4; z-index: 3; display: none;"/>
+    
+    <input type="hidden" id="txtLatitude"/>
+    <input type="hidden" id="txtLongitude"/>
+</div>
+
+<!-- Reconhecimento Facial -->
+<div id="divInicializando" style="width: 100%; height: 100%; top:0;left:0; background-color: #FFF; position: absolute; z-index: 99999999;display: none">
+    <div style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7);">
+        <div id="divUpdProgressClean"
+             style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; z-index: 99999999; background-color: #FFF !important;">
+            <div style="position: absolute; width: 100%; height: 135px; top: 0; right: 0; bottom: 0; left: 0; margin: auto; text-align: center; padding: 10px 10px 10px 30px;">
+                <i class="spinner-border text-light"
+                   style="color: #539aaf !important; font-size: 11pt !important; position: absolute;margin-top: 18px !important;margin-left: -50px;height: 45px;width: 45px;"></i>&nbsp;<img
+                    src="assets/images/logo_tirvu.gif" style="height: 85px;" alt="Logo Tirvu" loading="lazy"/>
+                <label style="display: block; margin-top: -10px; color: #AAA; padding-right: 40px;">Aguarde, carregando
+                    câmera...</label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="divFotografia" style="display: none">
+    <div id="area" style="text-align: center !important;">
+        <img id="LogoFoto" src="assets/images/logo_tirvu.gif" alt="Logo Tirvu"/>
+
+        <i id="FecharFoto" class="bi bi-x"
+           style="position: absolute !important; z-index: 6; right: 10px !important; top: 10px; color: #FFF; cursor: pointer; font-size: 24pt; background-color: #000;"
+           onclick="FecharCamera();"></i>
+
+        <video id="webCamera" onloadedmetadata="Acoes.DetectaFace()" autoplay playsinline muted></video>
+
+        <img id="imagemConvertida" src="" style="display: none;" alt="Foto do ponto"/>
+        <canvas id="overlay"></canvas>
+        <canvas id="canvas"></canvas>
+
+        <label id="lblMensagemAutoFotoTit"></label>
+        <label id="lblMensagemAutoFoto"></label>
+    </div>
+</div>
+
+<div id="LoadReconhecimento" class="col-12 text-center"
+     style="position: absolute; z-index: 9999999; background-color: #FFF; width: 100%; height: 100%;top: 0;left: 0; display: none">
+    <div class="col-12 d-flex justify-content-center align-items-center vh-100 p-0">
+        <div>
+            <img src="assets/images/logo_tirvu_colorido_horizontal.gif" style="width: 200px;"
+                 alt="Logo Tirvu"/><br>
+            <img src="assets/images/reconhecimentoFacial.svg" alt="Reconhecimento Facial" />
+
+            <label class="w-100 p-2 px-4 text-muted text-center text-primary" style="font-size: 20px">
+                <i class="spinner-border" style="height: 20px; width: 20px;font-size: 12px; color: #CCC"></i>&nbsp;&nbsp;Aguarde,
+                enquanto validamos sua identidade</label>
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-bottom h-100" tabindex="-1" id="canvasBiometrias"
+     data-bs-backdrop="static"
+     data-bs-keyboard="false"
+     style="height: auto; border-radius: 0;background: #edf2f9">
+    <div class="offcanvas-header bg-white border-bottom" style="height: 62px">
+        <h5 class="offcanvas-title px-3 mt-3 mb-3 text-primary ps-0"><i class="bi bi-camera"></i>&nbsp;&nbsp;Biometrias Cadastradas
+        </h5>
+        <a href="javascript:void(0)" id="btRecalcularBiometrias" class="btn btn-outline-primary btn-sm ms-auto me-3"
+           title="Recalcular biometrias deste posto"><i class="bi bi-arrow-repeat"></i>&nbsp;Recalcular</a>
+        <button type="button" class="close text-black-50" data-bs-dismiss="offcanvas" aria-label="Close"
+                style="border:none; background-color: transparent; font-size: 37px;margin-top: -10px !important;">
+            <span aria-hidden="true">×</span>
+        </button>
+    </div>
+    <div class="offcanvas-body small p-0 h-100" style="overflow:hidden">
+        <div class="row m-0 p-0 h-100 overflow-y-auto" id="divBiometriasCadastradas">
+            
+        </div>
+    </div>
+</div>
+<div id="divFrameBlack" style="position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.7); width: 100%; height: 100%; z-index: 3; display: none;"></div>
+<script src="assets/script/pages/deteccao-facial-tab.js"></script>
+<script src="assets/script/pages/index-tab.js"></script>
+</body>
+</html>

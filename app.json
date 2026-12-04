@@ -1,0 +1,95 @@
+{
+  "expo": {
+    "name": "TirvuTab",
+    "slug": "tirvutab",
+    "version": "1.1.20",
+    "orientation": "portrait",
+    "icon": "./assets/images/tab_icone.png",
+    "scheme": "tirvutab",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "userInterfaceStyle": "light",
+      "bundleIdentifier": "com.dntecnologia.tirvutab"
+    },
+    "android": {
+      "versionCode": 50,
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.INTERNET",
+        "android.permission.WAKE_LOCK"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#8CCFEC",
+        "foregroundImage": "./assets/images/tab_icone.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "statusBar": {
+        "backgroundColor": "#294956",
+        "barStyle": "light-content",
+        "translucent": true
+      },
+      "navigationBar": {
+        "backgroundColor": "#294956",
+        "barStyle": "light"
+      },
+      "package": "com.dntecnologia.tirvutab"
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "./plugins/withReactNativeArchitectures",
+      "./plugins/withAndroidSigningConfig",
+      "./plugins/withAndroidNetworkSecurityConfig",
+      "./plugins/withFaceDetectorSimulatorExclusion",
+      "./plugins/withAndroidTabletSupport",
+      "./plugins/withMemoriaEPaginaNativa",
+      "./plugins/withModoQuiosque",
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O TirvuTab usa a localização do dispositivo para carimbar o registro de ponto do posto."
+        }
+      ],
+      "expo-camera",
+      "expo-file-system",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#294956",
+          "image": "./assets/images/splash_nova.png",
+          "imageWidth": 288
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "15.5"
+          }
+        }
+      ],
+      "expo-asset",
+      "onnxruntime-react-native",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

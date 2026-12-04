@@ -1,0 +1,92 @@
+# TirvuTab web — nginx do container (o envsubst da imagem oficial troca as ${UPSTREAM_*}).
+#
+# O navegador só fala com esta origem. As APIs do coletor passam pelo proxy abaixo, com o mesmo
+# caminho que o app usa depois do host (ver web/overrides/utils/Environment.tsx):
+#   /proxy/tab/    → tab.tirvumais.com.br     (vínculo, biometria, modelo ArcFace)
+#   /proxy/tarc/   → T-ARC                    (TabPonto/registrar, health/live)
+#   /proxy/tcred/  → t-credentials (primária) (Tab/*, regras de ponto, galeria, login admin)
+#   /proxy/tcred2/ → t-credentials (réplica)
+#   /proxy/img/    → tirvumais.com.br         (logos das empresas)
+
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+
+    # Foto da batida e do cadastro vão em base64 no corpo.
+    client_max_body_size 30m;
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json application/wasm image/svg+xml;
+    gzip_min_length 1024;
+
+    # Câmera, microfone e localização: só esta origem.
+    add_header Permissions-Policy "camera=(self), microphone=(self), geolocation=(self)" always;
+    add_header X-Content-Type-Options nosniff always;
+
+    location = /saude {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    location /proxy/tab/ {
+        proxy_pass ${UPSTREAM_TAB}/;
+        include /etc/nginx/conf.d/proxy-comum.inc;
+    }
+    location /proxy/tarc/ {
+        proxy_pass ${UPSTREAM_TARC}/;
+        include /etc/nginx/conf.d/proxy-comum.inc;
+    }
+    location /proxy/tcred/ {
+        proxy_pass ${UPSTREAM_TCRED}/;
+        include /etc/nginx/conf.d/proxy-comum.inc;
+    }
+    location /proxy/tcred2/ {
+        proxy_pass ${UPSTREAM_TCRED2}/;
+        include /etc/nginx/conf.d/proxy-comum.inc;
+    }
+    location /proxy/img/ {
+        proxy_pass ${UPSTREAM_IMAGES}/;
+        include /etc/nginx/conf.d/proxy-comum.inc;
+    }
+
+    # Arquivos do app: servidos pelo Service Worker (public/sw-arquivos.js) a partir do
+    # IndexedDB. Chegando aqui, o worker ainda não controla a página: 404, nunca o index.html.
+    location /__arquivos/ {
+        return 404;
+    }
+    location = /sw-arquivos.js {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
+    # Modelos e WASM: grandes e imutáveis por nome de versão.
+    location ~* \.(wasm)$ {
+        types { application/wasm wasm; }
+        add_header Cache-Control "public, max-age=604800";
+        try_files $uri =404;
+    }
+    location ~* \.(onnx|tflite|bin)$ {
+        types { application/octet-stream onnx tflite bin; }
+        add_header Cache-Control "public, max-age=604800";
+        try_files $uri =404;
+    }
+
+    # Bundle com hash no nome: cache longo.
+    location /_expo/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    # SPA: toda rota cai no index.html, que nunca fica em cache (deploy novo = app novo).
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+    location = /index.html {
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+        # add_header na location desliga os do server: repete os de segurança.
+        add_header Permissions-Policy "camera=(self), microphone=(self), geolocation=(self)" always;
+        add_header X-Content-Type-Options nosniff always;
+    }
+}

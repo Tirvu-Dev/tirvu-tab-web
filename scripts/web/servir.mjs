@@ -45,25 +45,65 @@ const TIPOS = {
   ".txt": "text/plain; charset=utf-8",
 };
 
-function proxy(req, res, prefixo) {
-  const alvo = new URL(UPSTREAMS[prefixo]);
+/**
+ * Segundo caminho por prefixo (igual ao @tab_alternativo do nginx): se o primeiro não resolver
+ * ou responder 502/503/504, o mesmo pedido vai a `url` dizendo ser `host` (Host e SNI).
+ */
+const ALTERNATIVOS = {
+  "/proxy/tab/": {
+    url: process.env.UPSTREAM_TAB_ALTERNATIVO || "https://tirvu-alb-139683698.us-east-1.elb.amazonaws.com",
+    host: process.env.UPSTREAM_TAB_HOST || "tab.tirvumais.com.br",
+  },
+};
+
+/** Um pedido ao backend; resolve com a resposta, ou rejeita (DNS, conexão, timeout). */
+function pedir(req, corpo, base, prefixo, hostApresentado) {
+  const alvo = new URL(base);
+  const host = hostApresentado || alvo.host;
   const caminho = alvo.pathname.replace(/\/$/, "") + "/" + req.url.slice(prefixo.length);
-  const cabecalhos = { ...req.headers, host: alvo.host };
+  const cabecalhos = { ...req.headers, host };
   delete cabecalhos.origin;
   delete cabecalhos.referer;
-  const sub = https.request(
-    { hostname: alvo.hostname, port: alvo.port || 443, path: caminho, method: req.method, headers: cabecalhos, servername: alvo.hostname },
-    (r) => {
-      res.writeHead(r.statusCode || 502, r.headers);
-      r.pipe(res);
-    },
-  );
-  sub.on("error", (e) => {
-    res.writeHead(502, { "content-type": "text/plain" });
-    res.end(`proxy: ${e.message}`);
+  return new Promise((resolve, reject) => {
+    const sub = https.request(
+      { hostname: alvo.hostname, port: alvo.port || 443, path: caminho, method: req.method, headers: cabecalhos, servername: host },
+      resolve,
+    );
+    sub.on("error", reject);
+    sub.setTimeout(90000, () => sub.destroy(new Error("timeout")));
+    sub.end(corpo);
   });
-  sub.setTimeout(90000, () => sub.destroy(new Error("timeout")));
-  req.pipe(sub);
+}
+
+function proxy(req, res, prefixo) {
+  const partes = [];
+  req.on("data", (c) => partes.push(c));
+  req.on("end", async () => {
+    const corpo = Buffer.concat(partes);
+    const alternativo = ALTERNATIVOS[prefixo];
+    let r = null;
+    let erro = null;
+    try {
+      r = await pedir(req, corpo, UPSTREAMS[prefixo], prefixo);
+    } catch (e) {
+      erro = e;
+    }
+    if (alternativo && (!r || [502, 503, 504].includes(r.statusCode))) {
+      r?.resume();
+      try {
+        r = await pedir(req, corpo, alternativo.url, prefixo, alternativo.host);
+        erro = null;
+      } catch (e) {
+        erro = e;
+      }
+    }
+    if (!r) {
+      res.writeHead(502, { "content-type": "text/plain" });
+      return res.end(`proxy: ${erro?.message ?? "sem resposta"}`);
+    }
+    res.writeHead(r.statusCode || 502, r.headers);
+    r.pipe(res);
+  });
 }
 
 http

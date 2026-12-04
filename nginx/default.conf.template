@@ -43,11 +43,26 @@ server {
     # `^~`: o prefixo vence as locations de regex abaixo (sem isso, o download do modelo
     # /proxy/tab/assets/face/arcface/w600k_mbf.onnx cairia na regra local de .onnx e daria 404).
     # Com variável no proxy_pass, o caminho é montado pelo rewrite (a query vai junto).
+    # Tab: dois caminhos. Primeiro o domínio (UPSTREAM_TAB). Se ele não resolver no DNS público
+    # (tab.tirvumais.com.br, por ora, só existe no DNS interno da Tirvu) ou responder 502/503/504,
+    # o MESMO pedido vai ao alternativo (UPSTREAM_TAB_ALTERNATIVO, o balanceador da AWS) dizendo
+    # ser UPSTREAM_TAB_HOST (Host e SNI) — é como o balanceador escolhe o site certo. Com o DNS
+    # público no ar, o primeiro passa a responder e o alternativo vira só reserva.
     location ^~ /proxy/tab/ {
         set $backend "${UPSTREAM_TAB}";
         rewrite ^/proxy/tab/(.*)$ /$1 break;
         proxy_pass $backend;
         include /etc/nginx/conf.d/proxy-comum.inc;
+        proxy_intercept_errors on;
+        error_page 502 503 504 = @tab_alternativo;
+    }
+    location @tab_alternativo {
+        set $backend_alternativo "${UPSTREAM_TAB_ALTERNATIVO}";
+        rewrite ^/proxy/tab/(.*)$ /$1 break;
+        proxy_pass $backend_alternativo;
+        include /etc/nginx/conf.d/proxy-comum.inc;
+        proxy_set_header Host ${UPSTREAM_TAB_HOST};
+        proxy_ssl_name ${UPSTREAM_TAB_HOST};
     }
     location ^~ /proxy/tarc/ {
         set $backend "${UPSTREAM_TARC}";

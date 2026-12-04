@@ -62,11 +62,18 @@ O navegador fala só com a própria origem; o nginx repassa:
 
 | caminho | backend (variável no container) |
 |---|---|
-| `/proxy/tab/` | `UPSTREAM_TAB` — tab.tirvumais.com.br (vínculo, biometria, modelo ArcFace) |
+| `/proxy/tab/` | `UPSTREAM_TAB` — tab.tirvumais.com.br (vínculo, biometria, modelo ArcFace). Se não resolver ou der 502/503/504, cai em `UPSTREAM_TAB_ALTERNATIVO` (o balanceador da AWS) com Host/SNI `UPSTREAM_TAB_HOST` |
 | `/proxy/tarc/` | `UPSTREAM_TARC` — T-ARC (batida, health) |
 | `/proxy/tcred/` | `UPSTREAM_TCRED` — t-credentials primário |
 | `/proxy/tcred2/` | `UPSTREAM_TCRED2` — t-credentials réplica |
 | `/proxy/img/` | `UPSTREAM_IMAGES` — logos |
+
+O `tab.tirvumais.com.br` hoje só resolve no DNS interno da Tirvu (CNAME para
+`tirvu-alb-139683698.us-east-1.elb.amazonaws.com`); fora da rede, o container chega ao mesmo
+site pelo balanceador. Quando o domínio tiver DNS público, o primeiro caminho passa a responder
+sozinho, sem novo deploy.
+
+Os backends são resolvidos a cada pedido (o nginx sobe mesmo sem DNS na partida).
 
 Host novo em `utils/Environment.tsx` do app precisa de uma linha em
 `web/overrides/utils/Environment.tsx` e de uma rota no `nginx/default.conf.template`.

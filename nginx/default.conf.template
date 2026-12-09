@@ -2,11 +2,14 @@
 #
 # O navegador só fala com esta origem. As APIs do coletor passam pelo proxy abaixo, com o mesmo
 # caminho que o app usa depois do host (ver web/overrides/utils/Environment.tsx):
-#   /proxy/tab/    → tab.tirvumais.com.br     (vínculo, biometria, modelo ArcFace)
+#   /proxy/tab/    → balanceador da AWS do tab.tirvumais.com.br (vínculo, biometria, modelo ArcFace)
 #   /proxy/tarc/   → T-ARC                    (TabPonto/registrar, health/live)
 #   /proxy/tcred/  → t-credentials (primária) (Tab/*, regras de ponto, galeria, login admin)
 #   /proxy/tcred2/ → t-credentials (réplica)
 #   /proxy/img/    → tirvumais.com.br         (logos das empresas)
+#
+# E, sem /proxy/, o que os tablets (APK) chamam direto no tab.tirvumais.com.br, que desde 04/12/2026
+# aponta para ESTE container: /api/ e /assets/face/ → o mesmo balanceador da AWS.
 #
 # Os backends são resolvidos A CADA PEDIDO (proxy_pass com variável + resolver), não na subida:
 # com o host direto no proxy_pass, o nginx resolve o DNS ao iniciar e, se ainda não houver
@@ -48,18 +51,34 @@ server {
     # o MESMO pedido vai ao alternativo (UPSTREAM_TAB_ALTERNATIVO, o balanceador da AWS) dizendo
     # ser UPSTREAM_TAB_HOST (Host e SNI) — é como o balanceador escolhe o site certo. Com o DNS
     # público no ar, o primeiro passa a responder e o alternativo vira só reserva.
+    #
+    # 09/12/2026: desde 04/12 o tab.tirvumais.com.br aponta para ESTE container. Ir "primeiro pelo
+    # domínio" virou laço (o pedido voltava para cá e caía no index.html do SPA, 200, sem acionar o
+    # alternativo). O /proxy/tab/ vai direto ao balanceador da AWS, com Host e SNI do domínio.
     location ^~ /proxy/tab/ {
-        set $backend "${UPSTREAM_TAB}";
-        rewrite ^/proxy/tab/(.*)$ /$1 break;
-        proxy_pass $backend;
-        include /etc/nginx/conf.d/proxy-comum.inc;
-        proxy_intercept_errors on;
-        error_page 502 503 504 = @tab_alternativo;
-    }
-    location @tab_alternativo {
         set $backend_alternativo "${UPSTREAM_TAB_ALTERNATIVO}";
         rewrite ^/proxy/tab/(.*)$ /$1 break;
         proxy_pass $backend_alternativo;
+        include /etc/nginx/conf.d/proxy-comum.inc;
+        proxy_set_header Host ${UPSTREAM_TAB_HOST};
+        proxy_ssl_name ${UPSTREAM_TAB_HOST};
+    }
+
+    # Tablets (APK) chamam o tab.tirvumais.com.br direto, sem /proxy/: vínculo (api/Login/ValidarHash,
+    # api/TirvuTab/validarTirvuTab), a batida das versões anteriores à 1.1.9 (api/Ponto/*) e o
+    # modelo facial (assets/face/...). Essas rotas são do monólito na AWS: o mesmo pedido, com o
+    # mesmo caminho, vai ao balanceador dizendo ser o tab.tirvumais.com.br. Sem isto o nginx
+    # devolvia 405 no POST da batida e o index.html no resto.
+    location ^~ /api/ {
+        set $backend_legado "${UPSTREAM_TAB_ALTERNATIVO}";
+        proxy_pass $backend_legado;
+        include /etc/nginx/conf.d/proxy-comum.inc;
+        proxy_set_header Host ${UPSTREAM_TAB_HOST};
+        proxy_ssl_name ${UPSTREAM_TAB_HOST};
+    }
+    location ^~ /assets/face/ {
+        set $backend_legado "${UPSTREAM_TAB_ALTERNATIVO}";
+        proxy_pass $backend_legado;
         include /etc/nginx/conf.d/proxy-comum.inc;
         proxy_set_header Host ${UPSTREAM_TAB_HOST};
         proxy_ssl_name ${UPSTREAM_TAB_HOST};

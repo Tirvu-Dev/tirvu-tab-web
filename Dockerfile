@@ -22,8 +22,10 @@ FROM nginx:1.27-alpine
 # do nginx, que resolve os backends a cada pedido (ver nginx/default.conf.template).
 ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
 # Backends de produção (os mesmos de utils/Environment.tsx do app). Sem barra no fim.
-# UPSTREAM_TAB_ALTERNATIVO/_HOST: o balanceador da AWS por trás do tab.tirvumais.com.br, usado
-# quando o domínio não resolve (ainda sem DNS público) ou falha — ver nginx/default.conf.template.
+# UPSTREAM_TAB_ALTERNATIVO/_HOST: o balanceador da AWS por trás do tab.tirvumais.com.br (o monólito
+# Colaborador). Desde 04/12/2026 o domínio aponta para ESTE container, então /proxy/tab/, /api/ e
+# /assets/face/ vão sempre ao balanceador, com Host e SNI = UPSTREAM_TAB_HOST. UPSTREAM_TAB não é
+# mais usado pelo nginx (ir pelo domínio virava laço) — ver nginx/default.conf.template.
 ENV UPSTREAM_TAB_ALTERNATIVO=https://tirvu-alb-139683698.us-east-1.elb.amazonaws.com \
     UPSTREAM_TAB_HOST=tab.tirvumais.com.br
 ENV UPSTREAM_TAB=https://tab.tirvumais.com.br \
